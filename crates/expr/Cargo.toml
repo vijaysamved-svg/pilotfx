@@ -1,0 +1,29 @@
+[package]
+name = "pilotfx-expr"
+description = "After Effects-compatible expressions: a boa JavaScript runtime with the AE object model (thisComp, thisLayer, wiggle, loopOut, valueAtTime…) and array maths"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pilotfx-time = { workspace = true }
+pilotfx-effects = { workspace = true }
+pilotfx-geom = { workspace = true }
+pilotfx-keyframe = { workspace = true }
+serde_json = { workspace = true }
+pilotfx-project = { workspace = true }
+pilotfx-path = { workspace = true }
+pilotfx-render = { workspace = true }
+boa_engine = { workspace = true }
+
+# On the web, boa's clock and Math.random need the browser (getrandom `wasm_js`, web-time).
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+boa_engine = { workspace = true, features = ["js"] }
+
+[dev-dependencies]
+pilotfx-color = { workspace = true }
+pilotfx-text = { workspace = true }

@@ -1,0 +1,40 @@
+# DeskPilot Studio: build PilotFX for Windows (x64). The upstream workflows are kept, switched off,
+# in .github/upstream-workflows-disabled (they need upstream signing secrets and services).
+name: Build PilotFX (Windows)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 240
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build the app and its command-line tool
+        run: cargo build --release --locked -p pilotfx -p pilotfx-cli
+      - name: Collect files
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target/release/pilotfx.exe, target/release/pilotfx-cli.exe, LICENSE-MIT, LICENSE-APACHE, NOTICE, ATTRIBUTION.md dist/
+          Get-ChildItem dist | Format-Table Name, Length
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PilotFX-windows-x64
+          path: dist/
+          retention-days: 30

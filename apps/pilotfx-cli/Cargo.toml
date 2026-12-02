@@ -1,0 +1,28 @@
+[package]
+name = "pilotfx-cli"
+description = "PilotFX headless CLI: render frames and sequences, run commands, MCP server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "pilotfx-cli"
+path = "src/main.rs"
+
+[dependencies]
+pilotfx-engine = { workspace = true }
+pilotfx-host = { workspace = true }
+pilotfx-automation = { workspace = true }
+pilotfx-ui-egui = { workspace = true }
+pilotfx-render = { workspace = true }
+pilotfx-gpu = { workspace = true }
+pilotfx-time = { workspace = true }
+pilotfx-track = { workspace = true }
+pilotfx-segment = { workspace = true }
+pilotfx-sam2 = { workspace = true }
+serde_json = { workspace = true }
+image = { workspace = true }
+cpu-time = "1"

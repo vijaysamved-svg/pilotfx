@@ -1,0 +1,54 @@
+[package]
+name = "pilotfx-engine"
+description = "The PilotFX engine: session, undo history, editor state and the command registry every frontend (UI, CLI, control channel, MCP) dispatches through"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-doc = { workspace = true }
+craft-docpath = { workspace = true }
+pilotfx-time = { workspace = true }
+pilotfx-geom = { workspace = true }
+pilotfx-color = { workspace = true }
+pilotfx-keyframe = { workspace = true }
+pilotfx-project = { workspace = true }
+pilotfx-raster = { workspace = true }
+pilotfx-path = { workspace = true }
+pilotfx-text = { workspace = true }
+pilotfx-effects = { workspace = true }
+pilotfx-render = { workspace = true }
+pilotfx-segment = { workspace = true }
+pilotfx-track = { workspace = true }
+pilotfx-model = { workspace = true }
+pilotfx-lottie = { workspace = true }
+pilotfx-interchange = { workspace = true }
+pilotfx-psd = { workspace = true }
+pilotfx-aep = { workspace = true }
+kurbo = { workspace = true }
+pilotfx-svg = { workspace = true }
+pilotfx-pdf = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = "0.10"
+thiserror = { workspace = true }
+log = { workspace = true }
+chrono = { workspace = true }
+rayon = { workspace = true }
+image = { workspace = true }
+web-time = { workspace = true }
+exr = { workspace = true }
+
+[dev-dependencies]
+pilotfx-media = { workspace = true }
+
+# Native file identity and SAM 2 inference; browsers keep the built-in engines.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+memory-stats = { workspace = true }
+same-file = { workspace = true }
+tempfile = { workspace = true }
+pilotfx-sam2 = { workspace = true }

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=PilotFX
+GenericName=Motion Graphics Editor
+Comment=Motion graphics and visual effects compositor
+Exec=pilotfx %F
+TryExec=pilotfx
+Icon=com.deskpilot.pilotfx
+Terminal=false
+StartupNotify=true
+StartupWMClass=com.deskpilot.pilotfx
+Categories=AudioVideo;Video;Graphics;2DGraphics;
+Keywords=motion;graphics;animation;compositor;effects;keyframe;vfx;

@@ -1,0 +1,27 @@
+[package]
+name = "pilotfx-lottie"
+description = "Lottie JSON import and export: compositions, precomps, shape/solid/null/image/text layers, keyframes with temporal and spatial easing, masks, track mattes and a few effects"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-lottie = { workspace = true }
+craft-docpath = { workspace = true }
+pilotfx-time = { workspace = true }
+pilotfx-color = { workspace = true }
+pilotfx-keyframe = { workspace = true }
+pilotfx-project = { workspace = true }
+pilotfx-path = { workspace = true }
+pilotfx-text = { workspace = true }
+pilotfx-effects = { workspace = true }
+kurbo = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+pilotfx-render = { workspace = true }

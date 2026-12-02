@@ -1,0 +1,12 @@
+PilotFX portable mode
+
+While this file sits next to pilotfx.exe, PilotFX keeps its settings, keyboard shortcuts,
+crash-recovery files, logs and plug-ins in the PilotFXData folder beside it instead of
+%APPDATA%\PilotFX. Copy the whole folder to move PilotFX with its settings.
+
+The disk cache, media cache and conformed audio still go to %LOCALAPPDATA%\PilotFX unless
+you choose other folders in Edit > Preferences > Disk.
+
+Delete this file to use the normal per-user settings folder (%APPDATA%\PilotFX) instead.
+If PilotFXData can't be written (for example on a read-only drive), PilotFX logs a
+warning and uses %APPDATA%\PilotFX instead.

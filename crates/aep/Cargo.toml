@@ -1,0 +1,25 @@
+[package]
+name = "pilotfx-aep"
+description = "After Effects projects: the .aep (RIFX 'Egg!') / .aepx container as a lossless chunk tree with a typed view, import into an PilotFX project and export back to .aep with every chunk built in code; each reports everything it does not carry over"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-mime = { workspace = true }
+craft-aep = { workspace = true }
+pilotfx-time = { workspace = true }
+pilotfx-color = { workspace = true }
+pilotfx-keyframe = { workspace = true }
+pilotfx-project = { workspace = true }
+pilotfx-effects = { workspace = true }
+log = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

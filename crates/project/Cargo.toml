@@ -1,0 +1,20 @@
+[package]
+name = "pilotfx-project"
+description = "The PilotFX document: project items, compositions, layers and the After-Effects-style property tree"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pilotfx-time = { workspace = true }
+pilotfx-geom = { workspace = true }
+pilotfx-color = { workspace = true }
+pilotfx-keyframe = { workspace = true }
+craft-ecproj-format = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

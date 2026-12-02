@@ -1,0 +1,38 @@
+[package]
+name = "pilotfx-gpu"
+description = "The GPU compositor (wgpu compute): layer transforms, masks/mattes, the 38 blend modes, motion blur, bit-depth quantisation and GPU effects, with the CPU renderer as the reference"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pilotfx-time = { workspace = true }
+pilotfx-geom = { workspace = true }
+pilotfx-color = { workspace = true }
+pilotfx-project = { workspace = true }
+pilotfx-raster = { workspace = true }
+pilotfx-effects = { workspace = true }
+pilotfx-render = { workspace = true }
+pilotfx-keyframe = { workspace = true }
+wgpu = { workspace = true }
+bytemuck = { workspace = true }
+log = { workspace = true }
+rayon = { workspace = true }
+web-time = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+pollster = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-registry = "=0.6.1"
+
+[dev-dependencies]
+pilotfx-text = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "=0.2.129"
+js-sys = "0.3"

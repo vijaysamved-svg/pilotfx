@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "pilotfx": {
+      "command": "cargo",
+      "args": ["run", "--quiet", "--release", "-p", "pilotfx-cli", "--", "mcp", "--demo"]
+    },
+    "pilotfx-app": {
+      "command": "cargo",
+      "args": ["run", "--quiet", "--release", "-p", "pilotfx-cli", "--", "mcp", "--bridge", "9877"]
+    }
+  }
+}

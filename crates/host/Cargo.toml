@@ -1,0 +1,42 @@
+[package]
+name = "pilotfx-host"
+description = "Builds a fully wired PilotFX session: media decoding (PilotFilm codecs), importer, the expression engine and scripting"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pilotfx-engine = { workspace = true }
+pilotfx-project = { workspace = true }
+log = { workspace = true }
+pilotfx-media = { workspace = true }
+pilotfx-expr = { workspace = true }
+pilotfx-script = { workspace = true }
+pilotfx-export = { workspace = true }
+pilotfx-plugin = { workspace = true }
+serde_json = { workspace = true }
+
+# WebAssembly effect plug-ins run in wasmi on native builds.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+pilotfx-plugin = { workspace = true, features = ["wasm"] }
+# External effect helpers: separate processes, so their native code can't take the app down.
+pilotfx-helper-host = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+pilotfx-psd = { workspace = true }
+pilotfx-svg = { workspace = true }
+pilotfx-pdf = { workspace = true }
+craft-pilotvector-format = { workspace = true }
+pilotfx-raster = { workspace = true }
+pilotfx-time = { workspace = true }
+pilotfx-interchange = { workspace = true }
+image = { workspace = true }
+gif = { workspace = true }
+exr = { workspace = true }
+rayon = { workspace = true }
