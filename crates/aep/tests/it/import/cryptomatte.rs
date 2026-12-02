@@ -346,7 +346,7 @@ fn edit_values(bytes: &[u8], match_name: &str, f: &dyn Fn(&mut Vec<Chunk<'static
         for c in chunks {
             if c.is_list(b"tdgp") {
                 let mut kids: Vec<Chunk<'static>> = c.children().iter().cloned().map(Chunk::into_owned).collect();
-                if let Some(at) = kids.iter().position(|k| k.is(b"tdmn") && k.bytes().is_some_and(|b| b.starts_with(format!("{match_name}").as_bytes()))) {
+                if let Some(at) = kids.iter().position(|k| k.is(b"tdmn") && k.bytes().is_some_and(|b| b.starts_with(format!("{match_name} ").as_bytes()))) {
                     f(&mut kids, at);
                     *c = Chunk::list(*b"tdgp", kids);
                     continue;
