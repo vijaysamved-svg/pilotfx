@@ -640,6 +640,10 @@ fn download(s: &mut Session, p: &Value, task: Task) -> Result<Value> {
     let k = kind(task);
     let cmd = format!("{}.model.download", k.prefix);
     let m = model_p(p, &cmd, task)?;
+    if true {
+        // DeskPilot Studio: PilotFX works offline; models are installed from a file (SHA-256 checked).
+        return Err(bad(&cmd, format!("PilotFX works offline: use Install from File with the {} weights", m.name)));
+    }
     if m.url.is_empty() {
         return Err(bad(&cmd, format!("{} has no app download available: use Install from File with the SHA-256-verified weights", m.name)));
     }

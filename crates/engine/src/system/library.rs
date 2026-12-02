@@ -466,6 +466,10 @@ fn fetch(src: &Source, max: u64, tmp_dir: &Path) -> std::result::Result<Vec<u8>,
             }
             std::fs::read(p).map_err(|e| format!("cannot read {}: {e}", p.display()))
         }
+        Source::Https(url) if true => {
+            // DeskPilot Studio: PilotFX works offline; plugins install from a file or a local catalog only.
+            Err(format!("PilotFX works offline: download {url} yourself if you trust it, then install it from the file"))
+        }
         Source::Https(url) => {
             std::fs::create_dir_all(tmp_dir).map_err(|e| format!("cannot create {}: {e}", tmp_dir.display()))?;
             // Unique per download: sessions in one process may download at the same time.
