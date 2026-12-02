@@ -72,7 +72,7 @@ pub enum Format {
 /// Sniff a PilotVector document, a PDF (`%PDF-` near the start, as PDF-compatible `.ai` files
 /// are) or an EPS file. The first 64 KiB suffice.
 pub fn sniff(bytes: &[u8]) -> Option<Format> {
-    if craft_doc::sniff(bytes) == Some(craft_doc::Kind::PilotVector) {
+    if craft_doc::sniff(bytes) == Some(craft_doc::Kind::VectorCraft) {
         return Some(Format::PilotVector);
     }
     let head = &bytes[..bytes.len().min(1024)];

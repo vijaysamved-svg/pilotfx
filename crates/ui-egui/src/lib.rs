@@ -15,7 +15,7 @@ pub(crate) mod a11y;
 pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
     icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/com.deskpilot.pilotfx.png")),
     accent: Some([0xe0, 0x36, 0x8f]),
-    ..craft_update::suite::PILOTFX
+    ..craft_update::suite::EFFECTCRAFT
 };
 
 pub mod audio;
