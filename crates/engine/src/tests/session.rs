@@ -509,12 +509,14 @@ fn save_and_open_roundtrip() {
 }
 
 #[test]
-fn help_links_emit_urls() {
+fn help_links_are_offline() {
+    // PilotFX (DeskPilot Studio) has no community or web pages: these commands open nothing.
     let mut s = Session::default();
-    let r = s.execute("help.discord", json!({})).unwrap();
-    assert_eq!(r["url"], "https://github.com/storytold");
-    assert!(s.drain_events().iter().any(|e| matches!(e, crate::Event::OpenUrl(u) if u.contains("discord"))));
-    assert_eq!(s.execute("help.github", json!({})).unwrap()["url"], "https://github.com/storytold/effectcraft");
+    s.drain_events();
+    for c in ["help.discord", "help.website", "help.appPage", "help.github", "help.onlineTutorials", "help.reportIssue", "help.sibling"] {
+        assert_eq!(s.execute(c, json!({})).unwrap()["available"], false, "{c}");
+    }
+    assert!(!s.drain_events().iter().any(|e| matches!(e, crate::Event::OpenUrl(_))));
 }
 
 /// Every Help ▸ documentation page opens a file that is in the repository (#2696: Expression Reference opened a 404).
@@ -525,8 +527,10 @@ fn help_docs_pages_exist_in_the_repository() {
         let mut s = Session::default();
         let params = page.map_or_else(|| json!({}), |p| json!({"page": p}));
         let url = s.execute("help.docs", params).unwrap()["url"].as_str().unwrap().to_owned();
-        let path = url.strip_prefix("https://github.com/storytold/effectcraft/blob/main/").unwrap_or_else(|| panic!("{page:?}: {url}"));
-        assert!(root.join(path).is_file(), "{page:?} opens {url}, which is not in the repository");
+        // Help opens the docs shipped next to the app: the same files as the repository's docs/.
+        let rest = url.split("/docs/").last().unwrap_or_else(|| panic!("{page:?}: {url}"));
+        assert!(url.starts_with("file:///"), "{page:?}: {url}");
+        assert!(root.join("docs").join(rest).is_file(), "{page:?} opens {url}, which is not in docs/");
     }
 }
 

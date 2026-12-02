@@ -31,10 +31,27 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
-          Copy-Item target/release/pilotfx.exe, target/release/pilotfx-cli.exe, LICENSE-MIT, LICENSE-APACHE, NOTICE, ATTRIBUTION.md dist/
+          Copy-Item target/release/pilotfx.exe, target/release/pilotfx-cli.exe, LICENSE-MIT, LICENSE-APACHE, NOTICE, ATTRIBUTION.md, README.md dist/
+          Copy-Item -Recurse docs dist/docs
           Get-ChildItem dist | Format-Table Name, Length
       - uses: actions/upload-artifact@v4
         with:
           name: PilotFX-windows-x64
           path: dist/
           retention-days: 30
+
+  # Their own test suite for the parts we changed (engine commands, menus, UI) plus the CLI.
+  tests:
+    runs-on: windows-latest
+    timeout-minutes: 240
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: tests
+      - name: Run the tests
+        run: cargo test --locked -p pilotfx-engine -p pilotfx-ui-egui -p pilotfx-cli --no-fail-fast

@@ -533,7 +533,7 @@ fn run_desktop(reporter: &crash_report::Shutdown, arguments: &[std::ffi::OsStrin
             // reported in a toast and forgotten).
             let _ = session.execute("window.restoreScriptPanels", json!({}));
             let mut app = PilotfxApp::new(session);
-            app.set_startup_update_check(stable_services() && startup_update_check(control_port));
+            app.set_startup_update_check(false && stable_services() && startup_update_check(control_port)); // DeskPilot: no online update check
             app.set_gpu_failure_bridge(gpu_failures);
             app.ui.start_screen = show_home;
             let interruption = if previous_nightly_unclean {

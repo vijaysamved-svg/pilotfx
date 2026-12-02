@@ -1309,18 +1309,11 @@ Help
   Keyboard Shortcuts... | app.keyboardShortcuts
   ---
   In-App Tutorials... | help.inAppTutorials
-  Online Tutorials... | help.onlineTutorials
   ---
   System Compatibility Report... | help.systemReport
   Enable Logging | help.enableLogging
   Reveal Logging File | help.revealLogFile
   ---
-  Join the DeskPilot Discord... | help.discord
-  Provide Feedback... | help.reportIssue
-  ---
-  DeskPilot Website | help.website
-  PilotFX Home Page | help.appPage
-  PilotFX on GitHub | help.github
   Open Demo Project | file.openDemoProject
   [!mac] ---
   [!mac] About PilotFX... | app.about

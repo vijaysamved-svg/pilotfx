@@ -296,7 +296,14 @@ fn right_side(app: &mut PilotfxApp, ui: &mut egui::Ui, p: &egui::Painter, rect: 
 }
 
 /// The Discord pill and the GitHub and website buttons, right to left from `rx`; returns the new `rx`.
-fn community_buttons(app: &mut PilotfxApp, ui: &mut egui::Ui, p: &egui::Painter, mut rx: f32, cy: f32) -> f32 {
+fn community_buttons(app: &mut PilotfxApp, ui: &mut egui::Ui, p: &egui::Painter, rx: f32, cy: f32) -> f32 {
+    // PilotFX (DeskPilot Studio) has no community or web links in its header.
+    let _ = (app, ui, p, cy);
+    rx
+}
+
+#[allow(dead_code)]
+fn upstream_community_buttons(app: &mut PilotfxApp, ui: &mut egui::Ui, p: &egui::Painter, mut rx: f32, cy: f32) -> f32 {
     let t = app.tokens;
     // The pill fits its label (icon, gap, text) with even padding: it was a fixed 104 px with the
     // text at its left, which left a wide gap on the right (#581).

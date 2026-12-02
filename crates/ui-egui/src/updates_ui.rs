@@ -68,6 +68,11 @@ pub(crate) fn restart_to_update(rt: &mut Runtime, ctx: &egui::Context, clean: bo
 }
 
 pub(crate) fn check(app: &mut PilotfxApp) {
+    // PilotFX is updated together with DeskPilot Studio; it never asks an online release feed.
+    app.ui.status = "PilotFX is updated together with DeskPilot Studio.".into();
+    if true {
+        return;
+    }
     // A Nightly session is replaced by DeskPilot Launcher, never by the stable release feed: a
     // "restart to update" there would install stable over the nightly build.
     if !crate::channel::stable_services_allowed() {
