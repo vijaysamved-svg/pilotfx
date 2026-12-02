@@ -21,8 +21,8 @@ pilotfx-psd = { workspace = true }
 pilotfx-svg = { workspace = true }
 pilotfx-pdf = { workspace = true }
 pilotfx-model = { workspace = true }
-pilotfilm-codecs = { workspace = true }
-pilotfilm-media = { workspace = true }
+filmcraft-codecs = { workspace = true }
+filmcraft-media = { workspace = true }
 craft-dpx = { workspace = true }
 craft-exr = { workspace = true, features = ["decode"] }
 craft-gif = { workspace = true, features = ["frames"] }
@@ -34,9 +34,9 @@ craft-media = { workspace = true, features = ["mpegts", "avi", "mxf"] }
 craft-media-source = { workspace = true, features = ["y4m"] }
 craft-time = { workspace = true }
 craft-video = { workspace = true, features = ["h264-decode", "hevc-decode", "vp9-decode", "vp8-decode", "av1-decode", "prores", "dnx", "mpeg2-decode", "ffv1", "apv-decode", "threads"] }
-pilotfilm-frame = { workspace = true }
-pilotfilm-color = { workspace = true }
-pilotfilm-time = { workspace = true }
+filmcraft-frame = { workspace = true }
+filmcraft-color = { workspace = true }
+filmcraft-time = { workspace = true }
 half = { workspace = true }
 image = { workspace = true, features = ["gif", "webp", "tiff", "bmp", "exr", "tga", "hdr"] }
 rayon = { workspace = true }

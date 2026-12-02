@@ -253,10 +253,10 @@ pub(crate) fn profile_of_craft(c: &craft_color::ColorInfo) -> Option<pilotfx_pro
     }
 }
 
-pub(crate) fn footage_from_info(path: &str, info: &pilotfilm_media::MediaInfo) -> Footage {
+pub(crate) fn footage_from_info(path: &str, info: &filmcraft_media::MediaInfo) -> Footage {
     let v = info.video.as_ref();
     let kind = match (info.kind, v) {
-        (pilotfilm_media::MediaKind::Still, _) => FootageKind::Still,
+        (filmcraft_media::MediaKind::Still, _) => FootageKind::Still,
         (_, Some(_)) => FootageKind::Video,
         (_, None) => FootageKind::Audio,
     };
@@ -293,9 +293,9 @@ pub(crate) fn footage_from_info(path: &str, info: &pilotfilm_media::MediaInfo) -
 /// The colour profile a video stream declares (H.273 primaries / transfer from the bitstream or
 /// container). `None` (interpreted as sRGB) for Rec. 709 primaries with an sRGB curve. BT.2020
 /// with a PQ or HLG curve is Rec. 2100 (HDR10, HLG), not Rec. 2020's 2.4 gamma (#2849).
-fn profile_of(c: &pilotfilm_color::ColorInfo) -> Option<pilotfx_project::ColorSpace> {
+fn profile_of(c: &filmcraft_color::ColorInfo) -> Option<pilotfx_project::ColorSpace> {
     use pilotfx_project::ColorSpace;
-    use pilotfilm_color::{Primaries, Transfer};
+    use filmcraft_color::{Primaries, Transfer};
     match (c.primaries, c.transfer) {
         (Primaries::Bt2020, Transfer::Pq) => Some(ColorSpace::Rec2100Pq),
         (Primaries::Bt2020, Transfer::Hlg) => Some(ColorSpace::Rec2100Hlg),
@@ -510,7 +510,7 @@ mod tests {
     #[test]
     fn stream_colour_picks_the_profile() {
         use pilotfx_project::ColorSpace;
-        use pilotfilm_color::{Primaries, Transfer};
+        use filmcraft_color::{Primaries, Transfer};
         let rows = [
             (Primaries::Bt2020, Transfer::Pq, Some(ColorSpace::Rec2100Pq)),
             (Primaries::Bt2020, Transfer::Hlg, Some(ColorSpace::Rec2100Hlg)),
@@ -520,7 +520,7 @@ mod tests {
             (Primaries::Bt709, Transfer::Srgb, None),
         ];
         for (primaries, transfer, want) in rows {
-            let c = pilotfilm_color::ColorInfo { primaries, transfer, ..pilotfilm_color::ColorInfo::REC709 };
+            let c = filmcraft_color::ColorInfo { primaries, transfer, ..filmcraft_color::ColorInfo::REC709 };
             assert_eq!(profile_of(&c), want, "{primaries:?} + {transfer:?}");
         }
     }

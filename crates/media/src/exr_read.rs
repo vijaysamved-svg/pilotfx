@@ -9,7 +9,7 @@
 //!   column). With one scan line per chunk (NONE, RLE, ZIPS) a chunk is a line and the lines not
 //!   needed are not read or decompressed; with larger chunks (ZIP, PIZ, DWA, tiles) whole chunks
 //!   are skipped and the rows within a chunk are only skipped when converting.
-//! - **Cancellable** while chunks are read ([`pilotfilm_media::cancel::cancelled`]).
+//! - **Cancellable** while chunks are read ([`filmcraft_media::cancel::cancelled`]).
 //! - **Bit-identical** to the high-level reader: the same decompression, each line clipped to
 //!   the display window, the fill value outside the data window, `u32` samples as `f32`.
 
@@ -327,7 +327,7 @@ fn read(src: &mut dyn ReadSeek, index: &ExrIndex, req: &ReadRequest) -> Result<(
     // pool the caller runs on: a few at most, and none for a small file (its chunks are
     // decompressed on the calling thread).
     request.workers = Some(if index.file.file_len() < SMALL_FILE { 0 } else { rayon::current_num_threads().min(READ_WORKERS) });
-    let planes = seek::read_planes(src, &index.file, &request, &pilotfilm_media::cancel::cancelled).map_err(read_error)?;
+    let planes = seek::read_planes(src, &index.file, &request, &filmcraft_media::cancel::cancelled).map_err(read_error)?;
     let stats = ReadStats { chunks: planes.stats.chunks, bytes: planes.stats.bytes, lines: planes.stats.lines };
     Ok((planes.planes, stats))
 }

@@ -1167,7 +1167,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn pilotphoto_import_offers_footage_or_canvas_sized_layers() {
+    fn photocraft_import_offers_footage_or_canvas_sized_layers() {
         for (pref, expected) in [("footage", "footage"), ("comp", "composition"), ("compLayerSizes", "composition")] {
             let mut app = PilotfxApp::new(pilotfx_engine::Session::default());
             app.session.prefs.import.drag_import_as = pref.into();
@@ -1183,7 +1183,7 @@ mod tests {
     }
 
     #[test]
-    fn pilotphoto_import_with_a_pdf_keeps_the_page_field() {
+    fn photocraft_import_with_a_pdf_keeps_the_page_field() {
         for pdf in ["/picked.pdf", "/picked.ai"] {
             let mut app = PilotfxApp::new(pilotfx_engine::Session::default());
             let reply =
@@ -1195,7 +1195,7 @@ mod tests {
     }
 
     #[test]
-    fn pilotphoto_import_with_a_photoshop_file_keeps_the_note() {
+    fn photocraft_import_with_a_photoshop_file_keeps_the_note() {
         let has_note = |paths: Value| {
             let mut app = PilotfxApp::new(pilotfx_engine::Session::default());
             let reply = crate::menus::invoke(&mut app, &egui::Context::default(), "file.import", json!({"paths": paths, "drag": true})).unwrap();

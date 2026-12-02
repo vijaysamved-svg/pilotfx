@@ -216,7 +216,7 @@ fn lfe_is_coded(case: &Case, bytes: Vec<u8>) {
     if !case.content.contains(&Lfe) {
         return;
     }
-    let src = pilotfilm_codecs::open_bytes("lfe.mp4", bytes.into()).expect("open");
+    let src = filmcraft_codecs::open_bytes("lfe.mp4", bytes.into()).expect("open");
     let buf = src.audio(24_000, RATE as usize, RATE).expect("decode");
     let best = buf.channels.iter().map(|ch| amp(&ch.iter().flat_map(|&v| [v, v]).collect::<Vec<_>>(), 0, LFE_TONE)).fold(0.0, f64::max);
     assert!(best > 0.8 * f64::from(AMP), "{}: the LFE tone is coded ({best:.4})", case.name);

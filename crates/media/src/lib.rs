@@ -38,11 +38,11 @@ mod wav_markers;
 mod webp_anim;
 
 /// Video decoder counters (time in decoders, samples decoded, seeks, cache hits), for benchmarks.
-pub use pilotfilm_codecs::GopStats;
+pub use filmcraft_codecs::GopStats;
 
 /// The PilotFilm and shared (`craft_source`) decoder counters together.
 pub fn gop_stats() -> GopStats {
-    let film = pilotfilm_codecs::gop_stats();
+    let film = filmcraft_codecs::gop_stats();
     let craft = craft_source::stats::snapshot();
     GopStats {
         hits: film.hits + craft.hits,
@@ -76,9 +76,9 @@ pub enum MediaError {
 
 pub type Result<T> = std::result::Result<T, MediaError>;
 
-impl From<pilotfilm_media::MediaError> for MediaError {
-    fn from(e: pilotfilm_media::MediaError) -> Self {
-        use pilotfilm_media::MediaError as F;
+impl From<filmcraft_media::MediaError> for MediaError {
+    fn from(e: filmcraft_media::MediaError) -> Self {
+        use filmcraft_media::MediaError as F;
         match e {
             F::Unsupported(s) => MediaError::Unsupported(s),
             F::Io(s) | F::Offline(s) => MediaError::Io(s),
@@ -209,7 +209,7 @@ pub(crate) fn still_format(path: &str, bytes: &[u8]) -> Option<image::ImageForma
     }
 }
 
-pub(crate) fn rate_from_fc(r: pilotfilm_time::FrameRate) -> pilotfx_time::FrameRate {
+pub(crate) fn rate_from_fc(r: filmcraft_time::FrameRate) -> pilotfx_time::FrameRate {
     if r.num > 0 && r.den > 0 { pilotfx_time::FrameRate::new(r.num, r.den) } else { pilotfx_time::FrameRate::FPS_30 }
 }
 

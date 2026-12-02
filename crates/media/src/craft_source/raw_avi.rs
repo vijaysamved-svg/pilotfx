@@ -79,7 +79,7 @@ impl RawAvi {
             super::stats::hit();
             return Ok(frame.clone());
         }
-        if pilotfilm_media::cancel::cancelled() {
+        if filmcraft_media::cancel::cancelled() {
             return Err(MediaError::Cancelled);
         }
         super::stats::miss();

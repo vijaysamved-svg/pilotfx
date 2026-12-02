@@ -1428,7 +1428,7 @@ dependencies = [
  "blake3",
  "craft-ecproj-format",
  "craft-pcraft-format",
- "craft-pilotvector-format",
+ "craft-vectorcraft-format",
  "flate2",
  "ruzstd",
  "serde",
@@ -1826,8 +1826,8 @@ dependencies = [
  "roxmltree",
  "thiserror 2.0.21",
  "usvg",
- "pilotvector-geom",
- "pilotvector-pathops",
+ "vectorcraft-geom",
+ "vectorcraft-pathops",
 ]
 
 [[package]]
@@ -2074,7 +2074,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "craft-pilotvector-format"
+name = "craft-vectorcraft-format"
 version = "0.1.0"
 source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
 dependencies = [
@@ -2713,7 +2713,7 @@ dependencies = [
 name = "pilotfx-host"
 version = "0.26.0"
 dependencies = [
- "craft-pilotvector-format",
+ "craft-vectorcraft-format",
  "pilotfx-engine",
  "pilotfx-export",
  "pilotfx-expr",
@@ -2746,12 +2746,12 @@ dependencies = [
  "pilotfx-keyframe",
  "pilotfx-project",
  "pilotfx-time",
- "pilotfilm-color",
- "pilotfilm-geom",
- "pilotfilm-interchange",
- "pilotfilm-media",
- "pilotfilm-project",
- "pilotfilm-time",
+ "filmcraft-color",
+ "filmcraft-geom",
+ "filmcraft-interchange",
+ "filmcraft-media",
+ "filmcraft-project",
+ "filmcraft-time",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
@@ -2816,11 +2816,11 @@ dependencies = [
  "pilotfx-svg",
  "pilotfx-time",
  "exr",
- "pilotfilm-codecs",
- "pilotfilm-color",
- "pilotfilm-frame",
- "pilotfilm-media",
- "pilotfilm-time",
+ "filmcraft-codecs",
+ "filmcraft-color",
+ "filmcraft-frame",
+ "filmcraft-media",
+ "filmcraft-time",
  "gif",
  "half",
  "image",
@@ -2863,7 +2863,7 @@ dependencies = [
  "craft-doc",
  "craft-pdf",
  "craft-ps",
- "craft-pilotvector-format",
+ "craft-vectorcraft-format",
  "pilotfx-raster",
  "pilotfx-svg",
  "pilotfx-text",
@@ -3516,7 +3516,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "pilotfilm-bitstream"
+name = "filmcraft-bitstream"
 version = "0.20.1"
 source = "git+https://github.com/storytold/filmcraft?rev=e7345f6e04a9bb921c2613a6aa92d162edf39b3b#e7345f6e04a9bb921c2613a6aa92d162edf39b3b"
 dependencies = [
@@ -3524,7 +3524,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "pilotfilm-cfb"
+name = "filmcraft-cfb"
 version = "0.20.1"
 source = "git+https://github.com/storytold/filmcraft?rev=e7345f6e04a9bb921c2613a6aa92d162edf39b3b#e7345f6e04a9bb921c2613a6aa92d162edf39b3b"
 dependencies = [
@@ -3532,7 +3532,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "pilotfilm-codecs"
+name = "filmcraft-codecs"
 version = "0.20.1"
 source = "git+https://github.com/storytold/filmcraft?rev=e7345f6e04a9bb921c2613a6aa92d162edf39b3b#e7345f6e04a9bb921c2613a6aa92d162edf39b3b"
 dependencies = [
@@ -3541,13 +3541,13 @@ dependencies = [
  "craft-media",
  "craft-video",
  "craft-y4m",
- "pilotfilm-bitstream",
- "pilotfilm-color",
- "pilotfilm-frame",
- "pilotfilm-isobmff",
- "pilotfilm-matroska",
- "pilotfilm-media",
- "pilotfilm-time",
+ "filmcraft-bitstream",
+ "filmcraft-color",
+ "filmcraft-frame",
+ "filmcraft-isobmff",
+ "filmcraft-matroska",
+ "filmcraft-media",
+ "filmcraft-time",
  "log",
  "rayon",
  "symphonia 0.5.5",
@@ -3556,7 +3556,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "pilotfilm-color"
+name = "filmcraft-color"
 version = "0.20.1"
 source = "git+https://github.com/storytold/filmcraft?rev=e7345f6e04a9bb921c2613a6aa92d162edf39b3b#e7345f6e04a9bb921c2613a6aa92d162edf39b3b"
 dependencies = [
@@ -3564,7 +3564,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "pilotfilm-dng"
+name = "filmcraft-dng"
 version = "0.20.1"
 source = "git+https://github.com/storytold/filmcraft?rev=e7345f6e04a9bb921c2613a6aa92d162edf39b3b#e7345f6e04a9bb921c2613a6aa92d162edf39b3b"
 dependencies = [
@@ -3576,18 +3576,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "pilotfilm-frame"
+name = "filmcraft-frame"
 version = "0.20.1"
 source = "git+https://github.com/storytold/filmcraft?rev=e7345f6e04a9bb921c2613a6aa92d162edf39b3b#e7345f6e04a9bb921c2613a6aa92d162edf39b3b"
 dependencies = [
- "pilotfilm-color",
- "pilotfilm-time",
+ "filmcraft-color",
+ "filmcraft-time",
  "rayon",
  "serde",
 ]
 
 [[package]]
-name = "pilotfilm-geom"
+name = "filmcraft-geom"
 version = "0.20.1"
 source = "git+https://github.com/storytold/filmcraft?rev=e7345f6e04a9bb921c2613a6aa92d162edf39b3b#e7345f6e04a9bb921c2613a6aa92d162edf39b3b"
 dependencies = [
@@ -3595,19 +3595,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "pilotfilm-interchange"
+name = "filmcraft-interchange"
 version = "0.20.1"
 source = "git+https://github.com/storytold/filmcraft?rev=e7345f6e04a9bb921c2613a6aa92d162edf39b3b#e7345f6e04a9bb921c2613a6aa92d162edf39b3b"
 dependencies = [
  "craft-aaf",
  "craft-audio",
  "craft-timeline",
- "pilotfilm-cfb",
- "pilotfilm-color",
- "pilotfilm-geom",
- "pilotfilm-media",
- "pilotfilm-project",
- "pilotfilm-time",
+ "filmcraft-cfb",
+ "filmcraft-color",
+ "filmcraft-geom",
+ "filmcraft-media",
+ "filmcraft-project",
+ "filmcraft-time",
  "roxmltree",
  "serde",
  "serde_json",
@@ -3615,7 +3615,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "pilotfilm-isobmff"
+name = "filmcraft-isobmff"
 version = "0.20.1"
 source = "git+https://github.com/storytold/filmcraft?rev=e7345f6e04a9bb921c2613a6aa92d162edf39b3b#e7345f6e04a9bb921c2613a6aa92d162edf39b3b"
 dependencies = [
@@ -3623,7 +3623,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "pilotfilm-matroska"
+name = "filmcraft-matroska"
 version = "0.20.1"
 source = "git+https://github.com/storytold/filmcraft?rev=e7345f6e04a9bb921c2613a6aa92d162edf39b3b#e7345f6e04a9bb921c2613a6aa92d162edf39b3b"
 dependencies = [
@@ -3631,7 +3631,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "pilotfilm-media"
+name = "filmcraft-media"
 version = "0.20.1"
 source = "git+https://github.com/storytold/filmcraft?rev=e7345f6e04a9bb921c2613a6aa92d162edf39b3b#e7345f6e04a9bb921c2613a6aa92d162edf39b3b"
 dependencies = [
@@ -3645,10 +3645,10 @@ dependencies = [
  "craft-sniff",
  "craft-tga",
  "craft-tiff",
- "pilotfilm-color",
- "pilotfilm-dng",
- "pilotfilm-frame",
- "pilotfilm-time",
+ "filmcraft-color",
+ "filmcraft-dng",
+ "filmcraft-frame",
+ "filmcraft-time",
  "image",
  "rayon",
  "serde",
@@ -3656,14 +3656,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "pilotfilm-project"
+name = "filmcraft-project"
 version = "0.20.1"
 source = "git+https://github.com/storytold/filmcraft?rev=e7345f6e04a9bb921c2613a6aa92d162edf39b3b#e7345f6e04a9bb921c2613a6aa92d162edf39b3b"
 dependencies = [
- "pilotfilm-color",
- "pilotfilm-geom",
- "pilotfilm-media",
- "pilotfilm-time",
+ "filmcraft-color",
+ "filmcraft-geom",
+ "filmcraft-media",
+ "filmcraft-time",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
@@ -3671,7 +3671,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "pilotfilm-time"
+name = "filmcraft-time"
 version = "0.20.1"
 source = "git+https://github.com/storytold/filmcraft?rev=e7345f6e04a9bb921c2613a6aa92d162edf39b3b#e7345f6e04a9bb921c2613a6aa92d162edf39b3b"
 dependencies = [
@@ -8518,7 +8518,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "pilotvector-geom"
+name = "vectorcraft-geom"
 version = "0.18.0"
 source = "git+https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b8788ebcb420d69449199cbdf323888d27e"
 dependencies = [
@@ -8528,14 +8528,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "pilotvector-pathops"
+name = "vectorcraft-pathops"
 version = "0.18.0"
 source = "git+https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b8788ebcb420d69449199cbdf323888d27e"
 dependencies = [
  "kurbo",
  "linesweeper",
  "thiserror 2.0.21",
- "pilotvector-geom",
+ "vectorcraft-geom",
 ]
 
 [[package]]

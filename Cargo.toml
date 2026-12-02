@@ -30,7 +30,7 @@ craft-lottie = { version = "0.1.0", git = "https://github.com/storytold/craft-li
 craft-mesh = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", default-features = false, features = ["stl", "obj", "gltf", "fbx"] }
 craft-aep = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
 craft-doc = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-pilotvector-format = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-vectorcraft-format = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
 # craft-update: app-specific pretend versions apply to startup and manual checks.
 craft-update = { git = "https://github.com/storytold/craft-libs", version = "=0.1.0", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", features = ["ui"] }
 craft-nightly = { git = "https://github.com/storytold/craft-libs", rev = "1f6c3a21f85ed96f8fd4ddd5a959d4e1edbedb24" }
@@ -98,7 +98,7 @@ same-file = "1.0"
 tempfile = "3.27"
 
 # codecs + containers shared by the DeskPilot apps (crates/media, crates/export); keep all in sync, with
-# pilotfilm-media's craft-libs rev: their types cross between the two.
+# filmcraft-media's craft-libs rev: their types cross between the two.
 craft-media = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", default-features = false, features = ["isobmff", "matroska"] }
 craft-media-source = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
 craft-frame = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
@@ -109,15 +109,15 @@ craft-video = { version = "0.1.0", git = "https://github.com/storytold/craft-lib
 
 # footage decoding: PilotFilm's pure-Rust crates, pinned to a revision (plan/adr/0001).
 # Only `crates/media`, `crates/export` and `crates/interchange` may depend on these.
-pilotfilm-codecs = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
-pilotfilm-media = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
-pilotfilm-frame = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
-pilotfilm-color = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
-pilotfilm-time = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
+filmcraft-codecs = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
+filmcraft-media = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
+filmcraft-frame = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
+filmcraft-color = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
+filmcraft-time = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
 # timeline interchange (EDL, FCP7 XML, FCPXML, OTIO) for Premiere Pro interop (crates/interchange only)
-pilotfilm-interchange = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
-pilotfilm-project = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
-pilotfilm-geom = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
+filmcraft-interchange = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
+filmcraft-project = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
+filmcraft-geom = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
 
 # gpu (the same wgpu eframe / egui-wgpu use)
 wgpu = { version = "30.0.1", features = ["fragile-send-sync-non-atomic-wasm"] }
@@ -148,11 +148,11 @@ sys-locale = "0.3"
 
 # Local co-development against a PilotFilm checkout next to this repo: uncomment.
 # [patch."https://github.com/storytold/filmcraft"]
-# pilotfilm-codecs = { path = "../pilotfilm/crates/codecs" }
-# pilotfilm-media = { path = "../pilotfilm/crates/media" }
-# pilotfilm-frame = { path = "../pilotfilm/crates/frame" }
-# pilotfilm-color = { path = "../pilotfilm/crates/color" }
-# pilotfilm-time = { path = "../pilotfilm/crates/time" }
+# filmcraft-codecs = { path = "../pilotfilm/crates/codecs" }
+# filmcraft-media = { path = "../pilotfilm/crates/media" }
+# filmcraft-frame = { path = "../pilotfilm/crates/frame" }
+# filmcraft-color = { path = "../pilotfilm/crates/color" }
+# filmcraft-time = { path = "../pilotfilm/crates/time" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
@@ -218,19 +218,19 @@ opt-level = 3
 opt-level = 3
 
 # PilotFilm codec hot loops (same settings as PilotFilm's own workspace).
-[profile.dev.package.pilotfilm-h264]
+[profile.dev.package.filmcraft-h264]
 opt-level = 3
 
-[profile.dev.package.pilotfilm-hevc]
+[profile.dev.package.filmcraft-hevc]
 opt-level = 3
 
-[profile.dev.package.pilotfilm-vp9]
+[profile.dev.package.filmcraft-vp9]
 opt-level = 3
 
-[profile.dev.package.pilotfilm-dnx]
+[profile.dev.package.filmcraft-dnx]
 opt-level = 3
 
-[profile.dev.package.pilotfilm-av1]
+[profile.dev.package.filmcraft-av1]
 opt-level = 3
 
 [profile.release]

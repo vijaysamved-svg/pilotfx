@@ -194,7 +194,7 @@ struct Flight {
     /// The cancel flag and decoding hints of the request that asked for the decode: a decode
     /// thread that claims it decodes under them (its own being called off doesn't call off the
     /// asker's decode).
-    hints: pilotfilm_media::cancel::Context,
+    hints: filmcraft_media::cancel::Context,
     /// When the decode was asked for ([`pilotfx_render::memory::tick`]): what it took is the
     /// planes' cost to the memory accountant.
     asked: u64,
@@ -237,7 +237,7 @@ impl Flight {
             base: Mutex::new(base),
             live,
             since,
-            hints: pilotfilm_media::cancel::Context::current(),
+            hints: filmcraft_media::cancel::Context::current(),
             asked: pilotfx_render::memory::tick(),
             limit_generation: pilotfx_render::memory::decode_limit_generation(),
         })
@@ -860,7 +860,7 @@ impl PlaneStore {
             if let Some(o) = fs.outcome.as_ref() {
                 return Waited::Got(o.clone());
             }
-            if pilotfilm_media::cancel::cancelled() {
+            if filmcraft_media::cancel::cancelled() {
                 return Waited::Cancelled;
             }
             let left = until.saturating_duration_since(std::time::Instant::now());
@@ -1009,7 +1009,7 @@ fn run(path: &str, source: &ExrSource, flight: &Arc<Flight>, opened: Option<Open
         let (tx, rx) = std::sync::mpsc::sync_channel(1);
         let (path, source, queued) = (path.to_string(), source.clone(), flight.clone());
         // The request's cancel flag and decoding hints go with it.
-        let hints = pilotfilm_media::cancel::Context::current();
+        let hints = filmcraft_media::cancel::Context::current();
         #[cfg(test)]
         run_hook(&QUEUING, &path);
         threads.spawn(move || {

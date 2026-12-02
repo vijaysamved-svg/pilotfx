@@ -48,7 +48,7 @@ fn fixture_bytes(name: &str, bytes: Vec<u8>) -> String {
 }
 
 #[test]
-fn pilotphoto_composite_imports_as_footage() {
+fn photocraft_composite_imports_as_footage() {
     let path = fixture("composite.pcraft", json!([]));
     let mut s = Session { importer: Some(std::sync::Arc::new(Import)), ..Default::default() };
     let r = s.execute("file.import", json!({"paths":[path]})).unwrap();
@@ -67,7 +67,7 @@ fn pilotphoto_composite_imports_as_footage() {
 }
 
 #[test]
-fn pilotphoto_composition_keeps_layer_names_visibility_opacity_and_blend() {
+fn photocraft_composition_keeps_layer_names_visibility_opacity_and_blend() {
     let layers = json!([
         layer("Bottom", true, 1.0, "Normal", json!({"kind":"raster","surface":surface("ff0000ff")})),
         layer("Hidden", false, 0.25, "Multiply", json!({"kind":"text","cache":surface("00ff0080")})),
@@ -124,7 +124,7 @@ fn pilotphoto_composition_keeps_layer_names_visibility_opacity_and_blend() {
 }
 
 #[test]
-fn pilotphoto_composition_notes_arrive_before_a_background_footage_job() {
+fn photocraft_composition_notes_arrive_before_a_background_footage_job() {
     let layered = fixture("background-layered.pcraft", json!([layer("Bottom", true, 1.0, "Normal", json!({"kind":"raster","surface":surface("ff0000ff")}))]));
     let mut png = std::io::Cursor::new(Vec::new());
     image::DynamicImage::ImageRgba8(image::RgbaImage::from_pixel(2, 2, image::Rgba([1, 2, 3, 255]))).write_to(&mut png, image::ImageFormat::Png).unwrap();
@@ -156,7 +156,7 @@ fn pilotphoto_composition_notes_arrive_before_a_background_footage_job() {
 }
 
 #[test]
-fn pilotphoto_composition_notes_from_several_files_share_one_notice() {
+fn photocraft_composition_notes_from_several_files_share_one_notice() {
     let first = fixture("background-first.pcraft", json!([layer("Bottom", true, 1.0, "Normal", json!({"kind":"raster","surface":surface("ff0000ff")}))]));
     let second = fixture("background-second.pcraft", json!([layer("Bottom", true, 1.0, "Normal", json!({"kind":"raster","surface":surface("00ff00ff")}))]));
     let mut png = std::io::Cursor::new(Vec::new());
@@ -183,7 +183,7 @@ fn pilotphoto_composition_notes_from_several_files_share_one_notice() {
 }
 
 #[test]
-fn pilotphoto_optional_canvas_metadata_does_not_block_probed_footage() {
+fn photocraft_optional_canvas_metadata_does_not_block_probed_footage() {
     struct Metadata(bool);
     impl crate::Services for Metadata {
         fn read_file(&self, _: &str) -> std::io::Result<Vec<u8>> {
@@ -215,7 +215,7 @@ fn pilotphoto_optional_canvas_metadata_does_not_block_probed_footage() {
 }
 
 #[test]
-fn pilotphoto_masks_and_sample_depths_decode_through_the_media_pool() {
+fn photocraft_masks_and_sample_depths_decode_through_the_media_pool() {
     use pilotfx_project::{AlphaMode, Footage, SourceLayer};
     for (sample, color, expected) in [
         ("U8", "ff0000ff", 1.0),
@@ -255,7 +255,7 @@ fn pilotphoto_masks_and_sample_depths_decode_through_the_media_pool() {
 }
 
 #[test]
-fn pilotphoto_overlapping_layers_render_in_source_stack_order() {
+fn photocraft_overlapping_layers_render_in_source_stack_order() {
     let path = fixture(
         "stack-order.pcraft",
         json!([
@@ -281,7 +281,7 @@ fn pilotphoto_overlapping_layers_render_in_source_stack_order() {
 }
 
 #[test]
-fn pilotphoto_bad_metadata_and_missing_layer_pixels_report_errors() {
+fn photocraft_bad_metadata_and_missing_layer_pixels_report_errors() {
     use pilotfx_project::{AlphaMode, Footage, SourceLayer};
     for (name, bytes) in [
         ("empty-side.pcraft", bundle_sized(json!([]), (0, 6))),
@@ -317,7 +317,7 @@ fn pilotphoto_bad_metadata_and_missing_layer_pixels_report_errors() {
 
 #[test]
 #[cfg(unix)] // Sparse length checks exercise the guard without writing half a GiB.
-fn pilotphoto_large_files_are_rejected_before_reading() {
+fn photocraft_large_files_are_rejected_before_reading() {
     let path = fixture_bytes("large-sparse.pcraft", b"PK\x03\x04".to_vec());
     std::fs::OpenOptions::new().write(true).open(&path).unwrap().set_len((512 << 20) + 1).unwrap();
     assert!(pilotfx_media::probe(&path).unwrap_err().to_string().contains("512 MiB input limit"));
@@ -330,7 +330,7 @@ fn pilotphoto_large_files_are_rejected_before_reading() {
 }
 
 #[test]
-fn pilotphoto_layer_buffers_are_bounded_before_decoding_pixels() {
+fn photocraft_layer_buffers_are_bounded_before_decoding_pixels() {
     use pilotfx_project::{AlphaMode, Footage, SourceLayer};
     // An invalid source sample proves the budget is checked before the pixel reader.
     let mut raster = layer("Large masked layer", true, 1.0, "Normal", json!({"kind":"raster","surface":surface("invalid-pixel-sample")}));
@@ -352,7 +352,7 @@ fn pilotphoto_layer_buffers_are_bounded_before_decoding_pixels() {
 }
 
 #[test]
-fn pilotphoto_group_nesting_stays_within_the_composition_renderer_limit() {
+fn photocraft_group_nesting_stays_within_the_composition_renderer_limit() {
     // Pass-through groups collapse into their parents only 13 levels deep in the renderer, so a
     // deeper one is refused instead of blending as a flattened group.
     let cases = [

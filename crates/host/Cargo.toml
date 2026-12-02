@@ -32,7 +32,7 @@ tempfile = { workspace = true }
 pilotfx-psd = { workspace = true }
 pilotfx-svg = { workspace = true }
 pilotfx-pdf = { workspace = true }
-craft-pilotvector-format = { workspace = true }
+craft-vectorcraft-format = { workspace = true }
 pilotfx-raster = { workspace = true }
 pilotfx-time = { workspace = true }
 pilotfx-interchange = { workspace = true }

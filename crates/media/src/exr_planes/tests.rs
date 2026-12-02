@@ -1429,7 +1429,7 @@ fn a_read_in_several_batches_is_whole_and_stops_between_them() {
     // Called off while the first batch is read: it stops before the next.
     let flag = Arc::new(std::sync::atomic::AtomicBool::new(false));
     let mut flaky = Flaky { inner: std::io::Cursor::new(bytes.clone()), reads: 0, cancel_after: Some((1, flag.clone())), fail_from: None };
-    let (got, _) = pilotfilm_media::cancel::with_cancel(&flag, || crate::exr_read::read_planes(&mut flaky, &ix, &all));
+    let (got, _) = filmcraft_media::cancel::with_cancel(&flag, || crate::exr_read::read_planes(&mut flaky, &ix, &all));
     assert_eq!(got.err(), Some(ReadError::Cancelled));
     // Chunks that follow each other in the file are read in one go, not one read per chunk.
     let mut counted = Flaky { inner: std::io::Cursor::new(bytes.clone()), reads: 0, cancel_after: None, fail_from: None };

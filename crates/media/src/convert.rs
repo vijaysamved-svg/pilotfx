@@ -10,8 +10,8 @@ use pilotfx_project::{AlphaMode, Footage};
 use pilotfx_raster::{Image, Px, quantize_px_u8};
 use pilotfx_render::FloatCurve;
 use pilotfx_render::disk_cache::Frame8;
-use pilotfilm_color::{Matrix, Range};
-use pilotfilm_frame::{Chroma, PixelData, VideoFrame};
+use filmcraft_color::{Matrix, Range};
+use filmcraft_frame::{Chroma, PixelData, VideoFrame};
 use rayon::prelude::*;
 
 /// How to turn a (colour, alpha) sample into a premultiplied pixel.
@@ -84,7 +84,7 @@ impl AlphaOp {
     }
 }
 
-/// Borrowed frame view so both `craft_frame::VideoFrame` and `pilotfilm_frame::VideoFrame`
+/// Borrowed frame view so both `craft_frame::VideoFrame` and `filmcraft_frame::VideoFrame`
 /// convert through the same pixel pipeline without copying.
 pub(crate) enum PixelsRef<'a> {
     Rgba8(&'a [u8]),

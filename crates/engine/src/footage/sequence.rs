@@ -346,7 +346,7 @@ mod tests {
     /// PilotVector documents list as media in the Media Browser and import from a folder, each on
     /// its own, as SVG files do: numbered ones don't form a sequence.
     #[test]
-    fn pilotvector_documents_are_media_but_not_sequences() {
+    fn vectorcraft_documents_are_media_but_not_sequences() {
         assert_eq!(crate::media_browser::kind_of("/art/Poster.PILOTVECTOR"), Some("image"));
         let t = Table(vec!["/art/frame_0001.pilotvector", "/art/frame_0002.pilotvector"]);
         let on = SequenceOptions::default();

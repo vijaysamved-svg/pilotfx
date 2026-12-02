@@ -1,10 +1,10 @@
 //! PilotVector documents read through the PDF they carry (Create PDF-Compatible File), written
-//! with craft-pilotvector-format's envelope types: plain and compressed, the PDF inline as base64
+//! with craft-vectorcraft-format's envelope types: plain and compressed, the PDF inline as base64
 //! (version 3) and after the JSON (version 4).
 
 use std::io::Write;
 
-use craft_pilotvector_format::{BLOB_MAGIC, File, INLINE_MAX, Image};
+use craft_vectorcraft_format::{BLOB_MAGIC, File, INLINE_MAX, Image};
 
 use crate::write::pdf;
 use crate::*;
@@ -34,11 +34,11 @@ fn artboards_pdf(pad: bool) -> Vec<u8> {
 /// A `.pilotvector` file of `version` holding an empty document and `carried` as its `pdf`
 /// member, gzip-compressed when `gzip` is set (Use Compression).
 fn pilotvector(carried: Option<&[u8]>, version: u32, gzip: bool) -> Vec<u8> {
-    pilotvector_with_preview(carried, None, version, gzip)
+    vectorcraft_with_preview(carried, None, version, gzip)
 }
 
 /// [`pilotvector`] with `preview` as the file's `preview` member.
-fn pilotvector_with_preview(carried: Option<&[u8]>, preview: Option<Image>, version: u32, gzip: bool) -> Vec<u8> {
+fn vectorcraft_with_preview(carried: Option<&[u8]>, preview: Option<Image>, version: u32, gzip: bool) -> Vec<u8> {
     let mut file = File::new(serde_json::json!({"artboards": [], "layers": []}));
     file.version = version;
     file.generator = Some("PilotVector 0.1.0".into());
@@ -106,7 +106,7 @@ fn a_damaged_preview_does_not_stop_the_carried_pdf_from_reading() {
     for (preview, what) in [(not_base64, "not base64"), (past_the_end, "past the end")] {
         for (version, gzip, pad) in [(3, false, false), (4, false, true), (4, true, true)] {
             let carried = artboards_pdf(pad);
-            let file = pilotvector_with_preview(Some(&carried), Some(preview.clone()), version, gzip);
+            let file = vectorcraft_with_preview(Some(&carried), Some(preview.clone()), version, gzip);
             let case = format!("{what}, version {version}, gzip {gzip}");
             assert_eq!(page_count(&file), 2, "{case}");
             let doc = parse(&file).unwrap_or_else(|e| panic!("{case}: {e}"));
@@ -126,7 +126,7 @@ fn a_carried_pdf_may_be_as_large_as_a_pdf_file() {
 #[test]
 fn a_pilotvector_document_read_wrongly_is_an_error() {
     // A newer format version.
-    let newer = pilotvector(Some(&artboards_pdf(false)), craft_pilotvector_format::VERSION + 1, false);
+    let newer = pilotvector(Some(&artboards_pdf(false)), craft_vectorcraft_format::VERSION + 1, false);
     let e = parse(&newer).err().map(|e| e.to_string()).unwrap_or_default();
     assert!(e.contains("newer"), "{e}");
     // A `pdf` member that holds something else.

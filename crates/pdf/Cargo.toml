@@ -28,7 +28,7 @@ zune-jpeg = "0.5"
 image = { workspace = true }
 pilotfx-raster = { workspace = true }
 # Writes the PilotVector documents the tests read.
-craft-pilotvector-format = { workspace = true }
+craft-vectorcraft-format = { workspace = true }
 flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 serde_json = { workspace = true }
 

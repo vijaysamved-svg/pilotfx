@@ -4,13 +4,13 @@
 //!
 //! Preserves sync-sample backward seek, B-frame reordering, cooperative cancellation, VUI +
 //! container colour resolution, draft mode for reduced-resolution playback, and bounded worker
-//! threads, while falling back to `pilotfilm-codecs` for unsupported codecs or audio streams.
+//! threads, while falling back to `filmcraft-codecs` for unsupported codecs or audio streams.
 //!
 //! ## Route Matrix (`crates/media`)
 //! Video codecs admitted by [`supports_video_codec`] in every container: `H264`, `Hevc`, `Av1`,
 //! `Vp9`, `Vp8`, `ProRes`, `Dnxhd`, `Mpeg2Video` and `Ffv1`. Audio goes through
 //! `craft_audio::TrackDecoder` whenever it accepts the track (including `Pcm`); a track it declines
-//! sends the whole file to `pilotfilm-codecs`.
+//! sends the whole file to `filmcraft-codecs`.
 //! - **ISO-BMFF (`MP4`/`MOV`/`M4A`)**: shared, plus strictly admitted video-only `Apv` MP4.
 //!   Fallback: `Mjpeg`, `Mpeg4Video`, other `Apv`, or declined audio.
 //! - **Matroska / WebM (`MKV`/`MKA`/`WebM`)**: shared, with `CodecDelay` + `SeekPreRoll` timing.
@@ -88,7 +88,7 @@ fn worker_cap() -> usize {
 pub(crate) mod stats {
     use std::sync::atomic::{AtomicU64, Ordering};
 
-    use pilotfilm_codecs::GopStats;
+    use filmcraft_codecs::GopStats;
 
     static HITS: AtomicU64 = AtomicU64::new(0);
     static MISSES: AtomicU64 = AtomicU64::new(0);
@@ -188,7 +188,7 @@ fn looks_like_matroska(head: &[u8]) -> bool {
 pub(crate) const NATIVE_SNIFF_HEAD_LEN: usize = 64 * 1024 + 16;
 
 /// Open an in-place ISO-BMFF, Matroska/WebM, MXF, AVI, MPEG-TS/PS, or standalone audio source via `craft-media` / `craft-video` / `craft-audio`.
-/// Returns `None` when the container/codec/audio combination should fall back to `pilotfilm-codecs`.
+/// Returns `None` when the container/codec/audio combination should fall back to `filmcraft-codecs`.
 #[cfg(any(unix, windows))]
 pub(crate) fn open_reader(name: &str, head: &[u8], reader: &SharedBytes) -> Option<Result<SharedSource>> {
     let usual_head = &head[..head.len().min(craft_media_source::HEAD_LEN)];
@@ -968,8 +968,8 @@ fn simple_mp4_apv_profile(file: &Mp4File, track: &isobmff::Track) -> Option<craf
     // Coarse timing needs the legacy nominal-grid snap policy before rounding. Admit only
     // tracks the Film reader itself would treat as fine, using the same tick quantization.
     let den = i64::from(track.timescale);
-    let unit = pilotfilm_time::Tick::from_rational(1, 1, den);
-    let rate = pilotfilm_time::FrameRate::new(rate.num, rate.den);
+    let unit = filmcraft_time::Tick::from_rational(1, 1, den);
+    let rate = filmcraft_time::FrameRate::new(rate.num, rate.den);
     if unit.0.saturating_mul(2) >= rate.frame_duration().0 {
         return None;
     }
@@ -1491,7 +1491,7 @@ fn delayed_avi_pcm_start(stream: &avi::Stream) -> Option<(i64, u32)> {
     if !matches!((wave.format_tag, wave.bits_per_sample), (1, 8 | 16 | 24 | 32) | (3, 32 | 64)) {
         return None;
     }
-    let (sample_rate, channels) = pilotfilm_media::bounded_audio_dimensions(wave.sample_rate, u32::from(wave.channels)).ok()?;
+    let (sample_rate, channels) = filmcraft_media::bounded_audio_dimensions(wave.sample_rate, u32::from(wave.channels)).ok()?;
     let packed = u32::from(wave.bits_per_sample.div_ceil(8)) * channels;
     // The shared decoder consumes packed PCM. Keep the prior route when the
     // indexed sample size or block padding implies a different packet clock.
@@ -1921,11 +1921,11 @@ impl CraftMediaSource {
     fn apv_frame(&self, track: &isobmff::Track, video_idx: usize, cache: &ApvFrameCache, time: Tick) -> Result<Arc<VideoFrame>> {
         // The admitted fine timebase uses Film's nearest-unit lookup, not the floor used
         // by other shared routes. Track selection timing is distinct from the frame's pts.
-        let lookup = pilotfilm_time::Tick(time.0.max(0)).to_rational_round(1, i64::from(track.timescale));
+        let lookup = filmcraft_time::Tick(time.0.max(0)).to_rational_round(1, i64::from(track.timescale));
         let target = track.sample_at_presentation_time(lookup).ok_or_else(|| MediaError::Decode("no video samples".into()))?;
         let pts = track.samples[target].pts;
         cache.get_or_decode(pts, || {
-            if pilotfilm_media::cancel::cancelled() {
+            if filmcraft_media::cancel::cancelled() {
                 return Err(MediaError::Cancelled);
             }
             // This is an in-memory copy or positional file read, then a serial decode
@@ -3300,12 +3300,12 @@ mod tests {
             let DecodedFrame::Craft(new) = shared.video_frame(time, 1.0).unwrap() else { panic!("shared frame") };
             let DecodedFrame::Film(old) = film.video_frame(time, 1.0).unwrap() else { panic!("legacy frame") };
             assert_eq!(new.color, ColorInfo::REC709);
-            assert_eq!(old.color, pilotfilm_color::ColorInfo::REC709);
+            assert_eq!(old.color, filmcraft_color::ColorInfo::REC709);
             // Film carries the presentation position in its cache key, not its APV pixel payload.
             assert_eq!(old.pts.0, 0);
             assert_eq!(new.pts.0, old.pts.0);
             let PixelData::Yuv16 { planes: new_planes, bits, alpha: new_alpha, .. } = &new.data else { panic!("APV 10-bit YUV frame") };
-            let pilotfilm_frame::PixelData::Yuv16 { planes: old_planes, bits: old_bits, alpha: old_alpha, .. } = &old.data else {
+            let filmcraft_frame::PixelData::Yuv16 { planes: old_planes, bits: old_bits, alpha: old_alpha, .. } = &old.data else {
                 panic!("legacy APV 10-bit YUV frame")
             };
             assert_eq!(*bits, 10);
@@ -3352,8 +3352,8 @@ mod tests {
                     _ => panic!("shared Y4M frame is planar YUV"),
                 },
                 DecodedFrame::Film(f) => match &f.data {
-                    pilotfilm_frame::PixelData::Yuv8 { planes, alpha, .. } => (planes.iter().map(|p| wide(p)).collect(), alpha.as_ref().map(|a| wide(a)), 8u32),
-                    pilotfilm_frame::PixelData::Yuv16 { planes, alpha, bits, .. } => {
+                    filmcraft_frame::PixelData::Yuv8 { planes, alpha, .. } => (planes.iter().map(|p| wide(p)).collect(), alpha.as_ref().map(|a| wide(a)), 8u32),
+                    filmcraft_frame::PixelData::Yuv16 { planes, alpha, bits, .. } => {
                         (planes.iter().map(|p| p.to_vec()).collect(), alpha.as_ref().map(|a| a.to_vec()), *bits)
                     }
                     _ => panic!("legacy Y4M frame is planar YUV"),
@@ -3369,7 +3369,7 @@ mod tests {
             let path = "generated.y4m";
             let shared = crate::stream::open_bytes(path, bytes.clone()).unwrap();
             assert!(matches!(shared, Opened::Craft(_)), "{colour}: Y4M must use the shared source");
-            let direct = pilotfilm_codecs::open_bytes(path, bytes.clone()).unwrap();
+            let direct = filmcraft_codecs::open_bytes(path, bytes.clone()).unwrap();
             let old = crate::probe::footage_from_info(path, direct.info());
             let film = Opened::Film(direct);
             let footage = crate::probe_bytes(path, bytes.clone()).unwrap();
@@ -3407,7 +3407,7 @@ mod tests {
             assert_ne!(y[0], y[1], "regression requires visibly different frames");
             assert_eq!(alpha[0].is_some(), coded_alpha);
             assert!(alpha[1].is_some(), "late auxiliary/coded alpha fixture must be live");
-            let direct_film = pilotfilm_codecs::open_bytes(path, bytes.clone()).unwrap();
+            let direct_film = filmcraft_codecs::open_bytes(path, bytes.clone()).unwrap();
             let old_footage = crate::probe::footage_from_info(path, direct_film.info());
             let shared = crate::stream::open_bytes(path, bytes.clone()).unwrap();
             let Opened::Craft(source) = &shared else { panic!("admitted APV must use shared decoding") };
@@ -3898,10 +3898,10 @@ mod tests {
         }
 
         let name = "no-config.mkv";
-        let legacy = pilotfilm_codecs::open_bytes(name, missing.clone()).expect("legacy FFV1 metadata opens without config");
+        let legacy = filmcraft_codecs::open_bytes(name, missing.clone()).expect("legacy FFV1 metadata opens without config");
         let legacy_probe = crate::probe::footage_from_info(name, legacy.info());
         let legacy_error = legacy
-            .video_frame(pilotfilm_media::FrameRequest { time: pilotfilm_time::Tick::ZERO, scale: 1.0 })
+            .video_frame(filmcraft_media::FrameRequest { time: filmcraft_time::Tick::ZERO, scale: 1.0 })
             .err()
             .map(crate::MediaError::from)
             .expect("PilotFilm does not play FFV1");
@@ -5204,7 +5204,7 @@ mod tests {
         assert!(matches!(source, crate::stream::MediaSource::Craft(_)));
         let cancel = Arc::new(AtomicBool::new(true));
         let request = || source.video_frame(pilotfx_time::Tick::ZERO, 1.0);
-        let interrupted = pilotfilm_media::cancel::with_cancel(&cancel, request);
+        let interrupted = filmcraft_media::cancel::with_cancel(&cancel, request);
         assert!(matches!(interrupted, Err(crate::MediaError::Cancelled)));
 
         let interrupted = craft_media_source::cancel::with_cancel(&cancel, request);
@@ -5226,7 +5226,7 @@ mod tests {
         let bytes: Arc<[u8]> = bytes.into();
         let opened = crate::stream::open_bytes("final-picture.ts", bytes.clone()).unwrap();
         assert!(matches!(opened, crate::stream::MediaSource::Craft(_)));
-        let film = pilotfilm_codecs::open_bytes("final-picture.ts", bytes.clone()).unwrap();
+        let film = filmcraft_codecs::open_bytes("final-picture.ts", bytes.clone()).unwrap();
         let rate = pilotfx_time::FrameRate::FPS_25;
         assert_eq!(film.info().duration.0, rate.tick_of(2).0);
 

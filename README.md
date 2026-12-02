@@ -221,7 +221,7 @@ cargo run --release -p pilotfx-cli -- render --out intro.mp4    # render the dem
 cargo xtask web --serve 8765                # the browser build on http://127.0.0.1:8765/ (docs/web.md)
 ```
 
-New to it? [docs/pilotphoto-import.md](docs/pilotphoto-import.md) describes PilotPhoto composites and saved layer pixels.
+New to it? [docs/photocraft-import.md](docs/photocraft-import.md) describes PilotPhoto composites and saved layer pixels.
 [docs/footage.md](docs/footage.md) covers importing footage and image sequences and
 Interpret Footage.
 

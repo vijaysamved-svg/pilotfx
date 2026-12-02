@@ -1624,7 +1624,7 @@ impl Inner {
             if let Some(o) = outcome.as_ref() {
                 break Waited::Got(o.clone());
             }
-            if pilotfilm_media::cancel::cancelled() {
+            if filmcraft_media::cancel::cancelled() {
                 break Waited::Cancelled;
             }
             let left = until.saturating_duration_since(std::time::Instant::now());
@@ -1710,7 +1710,7 @@ impl Inner {
             let (tx, rx) = std::sync::mpsc::sync_channel(1);
             let (me, at, f) = (self.clone(), loc.clone(), footage.clone());
             // The request's cancel flag and decoding hints go with it (#329).
-            let hints = pilotfilm_media::cancel::Context::current();
+            let hints = filmcraft_media::cancel::Context::current();
             let slot = source.clone();
             let job = Box::new(move || {
                 #[cfg(not(test))]
@@ -1748,7 +1748,7 @@ impl Inner {
 
     /// Decode the picture `loc` names: a still whole, a movie frame at its size.
     fn decode_source(&self, loc: &Loc, footage: &Footage, source: Option<&SourceSlot>) -> Result<Pixels> {
-        if pilotfilm_media::cancel::cancelled() {
+        if filmcraft_media::cancel::cancelled() {
             return Err(MediaError::Cancelled);
         }
         self.decodes.fetch_add(1, Ordering::Relaxed);
@@ -1959,7 +1959,7 @@ impl FootageSource for MediaPool {
     /// forward from the keyframe) once `cancel` is set: a scrub's superseded frames no longer
     /// hold the decoder the frame under the pointer waits for (#329).
     fn cancellable(&self, cancel: &Arc<AtomicBool>, f: &mut dyn FnMut()) {
-        pilotfilm_media::cancel::with_cancel(cancel, f)
+        filmcraft_media::cancel::with_cancel(cancel, f)
     }
     /// Every read of a file notes it (see [`crate::reads`]): a frame's image file or sequence
     /// frame, a movie, a model and the files it names, an EXR's channels, a movie's audio. A
@@ -2856,7 +2856,7 @@ mod tests {
                 std::thread::sleep(std::time::Duration::from_millis(50));
                 cancel.store(true, Ordering::Relaxed);
             });
-            let got = pilotfilm_media::cancel::with_cancel(&cancel, || pool.frame_at(&f, Tick::ZERO));
+            let got = filmcraft_media::cancel::with_cancel(&cancel, || pool.frame_at(&f, Tick::ZERO));
             assert!(matches!(got, Err(MediaError::Cancelled)), "{:?}", got.err());
         });
         assert!(started.elapsed() < WAIT_LIMIT);
@@ -2870,7 +2870,7 @@ mod tests {
         let cancel = Arc::new(AtomicBool::new(true));
         let (mut film, mut craft) = (false, false);
         pool.cancellable(&cancel, &mut || {
-            film = pilotfilm_media::cancel::cancelled();
+            film = filmcraft_media::cancel::cancelled();
             craft = craft_media_source::cancel::cancelled();
         });
         assert!(film && craft, "both names see the request's flag");

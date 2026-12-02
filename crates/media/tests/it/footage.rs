@@ -1023,11 +1023,11 @@ fn perf_sequential_1080p_h264() {
     let n = 60;
     // PilotFilm alone (decode only, YUV frames)
     let bytes: Arc<[u8]> = std::fs::read(&p).expect("read").into();
-    let src = pilotfilm_codecs::open_bytes("a.mp4", bytes).expect("open");
+    let src = filmcraft_codecs::open_bytes("a.mp4", bytes).expect("open");
     let t0 = Instant::now();
     for i in 0..n {
-        let t = pilotfilm_time::Tick(f.frame_rate.tick_of(i).0 + f.frame_rate.frame_duration().0 / 2);
-        src.video_frame(pilotfilm_media::FrameRequest::full(t)).expect("frame");
+        let t = filmcraft_time::Tick(f.frame_rate.tick_of(i).0 + f.frame_rate.frame_duration().0 / 2);
+        src.video_frame(filmcraft_media::FrameRequest::full(t)).expect("frame");
     }
     let raw = n as f64 / t0.elapsed().as_secs_f64();
     // Through the pool (decode + conversion to f32 RGBA), cold cache, without and with read-ahead
@@ -1650,7 +1650,7 @@ fn webm_alpha_falls_back_to_pilotfilm_preserving_alpha() {
 }
 
 #[test]
-fn pilotfilm_fallback_handles_mjpeg_mov() {
+fn filmcraft_fallback_handles_mjpeg_mov() {
     let Some(p) = try_ffmpeg_fixture("mjpeg_fallback.mov", &["-f", "lavfi", "-i", "testsrc2=size=160x120:rate=24:duration=0.25", "-c:v", "mjpeg", "-q:v", "3"])
     else {
         return;
