@@ -931,15 +931,15 @@ mod tests {
         for dismiss in [false, true] {
             let mut app = PilotfxApp::new(pilotfx_engine::Session::default());
             app.session.events.extend([
-                pilotfx_engine::Event::Toast { message: "First.pilotvector failed".into(), error: true },
+                pilotfx_engine::Event::Toast { message: "First.vectorcraft failed".into(), error: true },
                 pilotfx_engine::Event::Toast { message: "A routine notice".into(), error: false },
-                pilotfx_engine::Event::Toast { message: "Second.pilotvector failed".into(), error: true },
+                pilotfx_engine::Event::Toast { message: "Second.vectorcraft failed".into(), error: true },
             ]);
             let ctx = egui::Context::default();
             crate::framework::install_headless(&ctx);
             app.handle_events(&ctx);
             ctx.run_ui(egui::RawInput::default(), |ui| app.draw_toast(ui, ui.max_rect(), 0.0)).textures_delta.clear();
-            assert!(app.auto.elements.iter().any(|e| e.id == "toast" && e.label.contains("First.pilotvector")));
+            assert!(app.auto.elements.iter().any(|e| e.id == "toast" && e.label.contains("First.vectorcraft")));
             if dismiss {
                 let r = app.auto.elements.iter().find(|e| e.id == "toast").unwrap().rect;
                 let pos = egui::pos2(r[0] + r[2] / 2.0, r[1] + r[3] / 2.0);
@@ -957,8 +957,8 @@ mod tests {
             }
             app.auto.elements.clear();
             ctx.run_ui(egui::RawInput::default(), |ui| app.draw_toast(ui, ui.max_rect(), 0.0)).textures_delta.clear();
-            assert!(app.auto.elements.iter().any(|e| e.id == "toast" && e.label.contains("Second.pilotvector")));
-            assert!(!app.auto.elements.iter().any(|e| e.label.contains("First.pilotvector")));
+            assert!(app.auto.elements.iter().any(|e| e.id == "toast" && e.label.contains("Second.vectorcraft")));
+            assert!(!app.auto.elements.iter().any(|e| e.label.contains("First.vectorcraft")));
             app.now += 4.1;
             app.auto.elements.clear();
             ctx.run_ui(egui::RawInput::default(), |ui| app.draw_toast(ui, ui.max_rect(), 0.0)).textures_delta.clear();

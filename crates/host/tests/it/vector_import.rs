@@ -951,7 +951,7 @@ fn ai_composition_retains_layer_sizes_and_positions() {
     }
 }
 
-/// A `.pilotvector` file (written with craft-vectorcraft-format's envelope) holding an empty
+/// A `.vectorcraft` file (written with craft-vectorcraft-format's envelope) holding an empty
 /// document and `pdf` as the PDF it carries (Create PDF-Compatible File).
 fn vectorcraft_file(pdf: Option<&[u8]>) -> Vec<u8> {
     let mut file = craft_vectorcraft_format::File::new(json!({"artboards": [], "layers": []}));
@@ -1042,7 +1042,7 @@ fn vectorcraft_documents_import_through_the_pdf_they_carry() {
     let bytes = layered_pdf();
     let doc = pilotfx_pdf::parse(&bytes).unwrap();
     let direct = pilotfx_svg::rasterize(&doc, 120, 80, 1.0);
-    let path = tmp("art.pilotvector");
+    let path = tmp("art.vectorcraft");
     std::fs::write(&path, vectorcraft_file(Some(&bytes))).unwrap();
     // As footage: drawn as the PDF, and continuously rasterized.
     let mut s = pilotfx_host::session();
@@ -1076,7 +1076,7 @@ fn vectorcraft_documents_import_through_the_pdf_they_carry() {
         assert!(d < 1.0 / 255.0, "{import_as}: comp vs page {d}");
     }
     // Another artboard: the carried PDF's page 2.
-    let pages = tmp("pages.pilotvector");
+    let pages = tmp("pages.vectorcraft");
     std::fs::write(&pages, vectorcraft_file(Some(&two_page_pdf()))).unwrap();
     let mut s = pilotfx_host::session();
     let r = s.execute_checked("file.import", json!({"paths": [pages], "page": 2})).unwrap();
@@ -1087,13 +1087,13 @@ fn vectorcraft_documents_import_through_the_pdf_they_carry() {
 
 #[test]
 fn a_pilotvector_document_without_a_pdf_reports_the_option_to_turn_on() {
-    let path = tmp("no-pdf.pilotvector");
+    let path = tmp("no-pdf.vectorcraft");
     std::fs::write(&path, vectorcraft_file(None)).unwrap();
     for import_as in ["footage", "composition"] {
         let mut s = pilotfx_host::session();
         let r = s.execute_checked("file.import", json!({"paths": [path], "importAs": import_as})).unwrap();
         let e = r["errors"][0].as_str().unwrap_or_default();
-        assert!(e.contains("no-pdf.pilotvector") && e.contains("Create PDF-Compatible File"), "{import_as}: {r}");
+        assert!(e.contains("no-pdf.vectorcraft") && e.contains("Create PDF-Compatible File"), "{import_as}: {r}");
         assert_eq!(r["items"], json!([]), "{import_as}: {r}");
     }
 }

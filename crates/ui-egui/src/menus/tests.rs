@@ -679,9 +679,9 @@ fn dropped_files_keep_import_errors_alongside_local_drop_errors() {
     }
     let folder = std::env::temp_dir().join(format!("pilotfx-mixed-drop-{}", std::process::id()));
     std::fs::create_dir_all(&folder).unwrap();
-    let path = folder.join("no-pdf.pilotvector");
-    std::fs::write(&path, br#"{"format":"pilotvector","version":4,"document":{"artboards":[],"layers":[]}}"#).unwrap();
-    let second = folder.join("also-no-pdf.pilotvector");
+    let path = folder.join("no-pdf.vectorcraft");
+    std::fs::write(&path, br#"{"format":"vectorcraft","version":4,"document":{"artboards":[],"layers":[]}}"#).unwrap();
+    let second = folder.join("also-no-pdf.vectorcraft");
     std::fs::copy(&path, &second).unwrap();
     let footage = folder.join("pending.png");
     std::fs::write(&footage, b"not a PNG").unwrap();
@@ -705,14 +705,14 @@ fn dropped_files_keep_import_errors_alongside_local_drop_errors() {
         .clear();
         assert!(app.ui.status.contains("without a local path"), "{}", app.ui.status);
         if bad_import {
-            assert!(app.ui.status.contains("no-pdf.pilotvector") && app.ui.status.contains("Create PDF-Compatible File"), "{}", app.ui.status);
+            assert!(app.ui.status.contains("no-pdf.vectorcraft") && app.ui.status.contains("Create PDF-Compatible File"), "{}", app.ui.status);
             let details = &app.error_toasts.back().expect("all import errors remain available").message;
-            assert!(details.contains("also-no-pdf.pilotvector"), "{details}");
+            assert!(details.contains("also-no-pdf.vectorcraft"), "{details}");
             if background {
                 app.session.execute("jobs.wait", json!({})).unwrap();
                 app.handle_events(&ctx);
                 let details = &app.error_toasts.back().unwrap().message;
-                for name in ["no-pdf.pilotvector", "also-no-pdf.pilotvector", "pending.png"] {
+                for name in ["no-pdf.vectorcraft", "also-no-pdf.vectorcraft", "pending.png"] {
                     assert!(details.contains(name), "{details}");
                 }
                 assert!(app.ui.status.contains("without a local path"));
@@ -728,14 +728,14 @@ fn dropped_files_keep_import_errors_alongside_local_drop_errors() {
 fn importing_without_a_form_shows_immediate_file_errors() {
     let folder = std::env::temp_dir().join(format!("pilotfx-drop-import-{}", std::process::id()));
     std::fs::create_dir_all(&folder).unwrap();
-    let path = folder.join("no-pdf.pilotvector");
-    std::fs::write(&path, br#"{"format":"pilotvector","version":4,"document":{"artboards":[],"layers":[]}}"#).unwrap();
+    let path = folder.join("no-pdf.vectorcraft");
+    std::fs::write(&path, br#"{"format":"vectorcraft","version":4,"document":{"artboards":[],"layers":[]}}"#).unwrap();
     let mut app = PilotfxApp::new(pilotfx_host::session());
     let ctx = egui::Context::default();
     let r = invoke(&mut app, &ctx, "file.import", json!({"paths": [path], "importAs": "composition", "background": true, "drag": true})).unwrap();
     assert!(app.dialog.is_none());
     assert!(r["errors"][0].as_str().unwrap().contains("Create PDF-Compatible File"));
-    assert!(app.ui.status.contains("no-pdf.pilotvector") && app.ui.status.contains("Create PDF-Compatible File"), "{}", app.ui.status);
+    assert!(app.ui.status.contains("no-pdf.vectorcraft") && app.ui.status.contains("Create PDF-Compatible File"), "{}", app.ui.status);
     std::fs::remove_dir_all(folder).unwrap();
 }
 

@@ -172,7 +172,7 @@ fn is_layered(p: &Value) -> bool {
 /// The import includes a PDF or Illustrator file, or a PilotVector document read through its
 /// PDF (which may have several pages).
 fn is_pdf(p: &Value) -> bool {
-    imports_ext(p, &["pdf", "ai", "pilotvector"])
+    imports_ext(p, &["pdf", "ai", "vectorcraft"])
 }
 
 /// File ▸ Import ▸ File… picked numbered stills that import as image sequences: ask, as After
@@ -1242,8 +1242,8 @@ mod tests {
     fn import_form_shows_errors_returned_in_a_successful_result() {
         let folder = std::env::temp_dir().join(format!("pilotfx-form-import-{}", std::process::id()));
         std::fs::create_dir_all(&folder).unwrap();
-        let path = folder.join("no-pdf.pilotvector");
-        std::fs::write(&path, br#"{"format":"pilotvector","version":4,"document":{"artboards":[],"layers":[]}}"#).unwrap();
+        let path = folder.join("no-pdf.vectorcraft");
+        std::fs::write(&path, br#"{"format":"vectorcraft","version":4,"document":{"artboards":[],"layers":[]}}"#).unwrap();
         for (import_as, background) in [("footage", false), ("composition", true), ("compositionLayerSizes", true)] {
             let mut app = PilotfxApp::new(pilotfx_host::session());
             let ctx = egui::Context::default();
@@ -1263,7 +1263,7 @@ mod tests {
             let tokens = app.tokens;
             ctx.run_ui(raw, |ui| show_form(&mut app, ui.ctx(), &tokens)).textures_delta.clear();
             assert!(app.dialog.is_none());
-            assert!(app.ui.status.contains("no-pdf.pilotvector") && app.ui.status.contains("Create PDF-Compatible File"), "{import_as}: {}", app.ui.status);
+            assert!(app.ui.status.contains("no-pdf.vectorcraft") && app.ui.status.contains("Create PDF-Compatible File"), "{import_as}: {}", app.ui.status);
             assert!(app.ui.status.ends_with("(and 1 more)"), "{}", app.ui.status);
             assert!(!app.ui.status.contains('\n'));
         }

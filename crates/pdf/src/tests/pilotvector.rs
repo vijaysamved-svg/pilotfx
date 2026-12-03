@@ -31,7 +31,7 @@ fn artboards_pdf(pad: bool) -> Vec<u8> {
     pdf(&objs, 1)
 }
 
-/// A `.pilotvector` file of `version` holding an empty document and `carried` as its `pdf`
+/// A `.vectorcraft` file of `version` holding an empty document and `carried` as its `pdf`
 /// member, gzip-compressed when `gzip` is set (Use Compression).
 fn pilotvector(carried: Option<&[u8]>, version: u32, gzip: bool) -> Vec<u8> {
     vectorcraft_with_preview(carried, None, version, gzip)
@@ -71,7 +71,7 @@ fn a_pilotvector_document_reads_as_the_pdf_it_carries() {
             assert_eq!(after_json, version == 4, "{case}: the PDF goes after the JSON in version 4");
         }
         assert_eq!(sniff(&file), Some(Format::PilotVector), "{case}");
-        assert_eq!(codec("art.pilotvector", &file), Some("PilotVector"), "{case}");
+        assert_eq!(codec("art.vectorcraft", &file), Some("PilotVector"), "{case}");
         assert_eq!(page_count(&file), 2, "{case}");
         let doc = parse(&file).unwrap();
         assert_eq!((doc.width, doc.height), (200.0, 100.0), "{case}");

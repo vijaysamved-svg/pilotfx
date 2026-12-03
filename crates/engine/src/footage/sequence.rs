@@ -99,7 +99,7 @@ fn extension(path: &str) -> String {
 
 /// Stills that can form a sequence (not layered or vector documents, which import as comps).
 fn sequenceable(path: &str) -> bool {
-    crate::media_browser::kind_of(path) == Some("image") && !matches!(extension(path).as_str(), "svg" | "psd" | "psb" | "pcraft" | "pilotvector")
+    crate::media_browser::kind_of(path) == Some("image") && !matches!(extension(path).as_str(), "svg" | "psd" | "psb" | "pcraft" | "vectorcraft")
 }
 
 /// The run a still belongs to: (folder, name prefix, extension); alphabetical runs ignore the
@@ -348,10 +348,10 @@ mod tests {
     #[test]
     fn vectorcraft_documents_are_media_but_not_sequences() {
         assert_eq!(crate::media_browser::kind_of("/art/Poster.PILOTVECTOR"), Some("image"));
-        let t = Table(vec!["/art/frame_0001.pilotvector", "/art/frame_0002.pilotvector"]);
+        let t = Table(vec!["/art/frame_0001.vectorcraft", "/art/frame_0002.vectorcraft"]);
         let on = SequenceOptions::default();
-        assert_eq!(group(&t, &strs(&["/art/frame_0001.pilotvector"]), on), [Source::File("/art/frame_0001.pilotvector".into())]);
-        assert_eq!(group(&t, &strs(&["/art"]), on), [Source::File("/art/frame_0001.pilotvector".into()), Source::File("/art/frame_0002.pilotvector".into())]);
+        assert_eq!(group(&t, &strs(&["/art/frame_0001.vectorcraft"]), on), [Source::File("/art/frame_0001.vectorcraft".into())]);
+        assert_eq!(group(&t, &strs(&["/art"]), on), [Source::File("/art/frame_0001.vectorcraft".into()), Source::File("/art/frame_0002.vectorcraft".into())]);
     }
 
     /// Thousands of files picked one by one from one folder: the folder is listed once, not

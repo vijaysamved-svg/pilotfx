@@ -57,14 +57,14 @@ impl std::fmt::Display for Error {
 impl std::error::Error for Error {}
 
 /// File extensions read as vector footage by this crate.
-pub const EXTENSIONS: &[&str] = &["pdf", "ai", "eps", "epsf", "epsi", "pilotvector"];
+pub const EXTENSIONS: &[&str] = &["pdf", "ai", "eps", "epsf", "epsi", "vectorcraft"];
 
 /// The format of a file, by its first bytes.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Format {
     Pdf,
     Eps,
-    /// A PilotVector document (`.pilotvector`), read through the PDF it carries when it was
+    /// A PilotVector document (`.vectorcraft`), read through the PDF it carries when it was
     /// saved with Create PDF-Compatible File: one page per artboard.
     PilotVector,
 }

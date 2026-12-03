@@ -683,7 +683,7 @@ pub(super) fn file_dialog(app: &mut PilotfxApp, id: &str, params: &Value) -> Opt
         "eps", "psd", "psb", "pcraft", "tga", "hdr", "gltf", "glb", "obj", "stl", "fbx", "json", "csv", "tsv",
     ];
     // PilotVector documents, read through the PDF they carry.
-    let media = [MEDIA, &["pilotvector"]].concat();
+    let media = [MEDIA, &["vectorcraft"]].concat();
     let footage = |more: &[&'static str]| pilotfx_project::VIDEO_EXTENSIONS.iter().chain(more).copied().collect::<Vec<_>>();
     let importable = |more: &[&'static str]| footage(&media).into_iter().chain(more.iter().copied()).collect::<Vec<_>>();
     // A host whose blocking dialogs are unsafe inside this frame shows the dialog without
