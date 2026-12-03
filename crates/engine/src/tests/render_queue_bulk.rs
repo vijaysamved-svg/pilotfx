@@ -25,7 +25,7 @@ fn outputs(s: &Session) -> Vec<String> {
 }
 
 fn file_name(path: &str) -> &str {
-    path.rsplit('/').next().unwrap()
+    path.rsplit(['/', '\\']).next().unwrap() // Windows paths use backslashes too
 }
 
 /// Every selected comp gets an item, in the order given, as one undo step.
