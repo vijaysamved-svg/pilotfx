@@ -42,17 +42,17 @@ fn docs(s: &mut Session, p: &Value) -> Result<Value> {
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         cmd!("help.docs", "PilotFX Help...", [], Some("F1"), "{page?: help|scripting|expressions|effects|agents}", always, docs),
-        cmd!("help.discord", "Join the DeskPilot Discord...", ["Help"], None, "{}", always, |s, _| offline(s)),
-        cmd!("help.website", "DeskPilot Website", ["Help"], None, "{}", always, |s, _| offline(s)),
-        cmd!("help.appPage", "PilotFX Home Page", ["Help"], None, "{}", always, |s, _| offline(s)),
-        cmd!("help.github", "PilotFX on GitHub", ["Help"], None, "{}", always, |s, _| offline(s)),
-        cmd!("help.onlineTutorials", "Online Tutorials...", ["Help"], None, "{}", always, |s, _| offline(s)),
+        cmd!("help.discord", "Join the DeskPilot Discord...", [], None, "{}", always, |s, _| offline(s)),
+        cmd!("help.website", "DeskPilot Website", [], None, "{}", always, |s, _| offline(s)),
+        cmd!("help.appPage", "PilotFX Home Page", [], None, "{}", always, |s, _| offline(s)),
+        cmd!("help.github", "PilotFX on GitHub", [], None, "{}", always, |s, _| offline(s)),
+        cmd!("help.onlineTutorials", "Online Tutorials...", [], None, "{}", always, |s, _| offline(s)),
         cmd!("help.inAppTutorials", "In-App Tutorials...", ["Help"], None, "{} → the Home screen's Learn tab", always, |s, p| super::frontend(
             s,
             "help.inAppTutorials",
             p
         )),
-        cmd!("help.reportIssue", "Provide Feedback...", ["Help"], None, "{}", always, |s, _| offline(s)),
+        cmd!("help.reportIssue", "Provide Feedback...", [], None, "{}", always, |s, _| offline(s)),
         cmd!(
             "help.sibling",
             "Other DeskPilot Apps",

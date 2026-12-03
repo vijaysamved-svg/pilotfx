@@ -412,12 +412,8 @@ fn about_main(app: &mut PilotfxApp, ui: &mut egui::Ui, t: &Tokens, cmd: &mut Opt
     ui.add_space(12.0);
     ui.label(tr("A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Part of the DeskPilot family of creative apps."));
     ui.add_space(14.0);
-    let links: [(Icon, &str, &str, &'static str); 4] = [
-        (Icon::Chat, "Join the DeskPilot Discord", pilotfx_engine::links::DISCORD, "help.discord"),
-        (Icon::Globe, "DeskPilot website", pilotfx_engine::links::WEBSITE, "help.website"),
-        (Icon::Sparkle, "PilotFX home page", pilotfx_engine::links::APP_PAGE, "help.appPage"),
-        (Icon::Code, "Source code on GitHub", pilotfx_engine::links::GITHUB, "help.github"),
-    ];
+    // DeskPilot Studio: the About box has no community or web links.
+    let links: [(Icon, &str, &str, &'static str); 0] = [];
     for (icon, label, url, c) in links {
         let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 30.0), Sense::click());
         let p = ui.painter();
