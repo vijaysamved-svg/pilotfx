@@ -347,7 +347,7 @@ mod tests {
     /// its own, as SVG files do: numbered ones don't form a sequence.
     #[test]
     fn vectorcraft_documents_are_media_but_not_sequences() {
-        assert_eq!(crate::media_browser::kind_of("/art/Poster.PILOTVECTOR"), Some("image"));
+        assert_eq!(crate::media_browser::kind_of("/art/Poster.VECTORCRAFT"), Some("image"));
         let t = Table(vec!["/art/frame_0001.vectorcraft", "/art/frame_0002.vectorcraft"]);
         let on = SequenceOptions::default();
         assert_eq!(group(&t, &strs(&["/art/frame_0001.vectorcraft"]), on), [Source::File("/art/frame_0001.vectorcraft".into())]);
