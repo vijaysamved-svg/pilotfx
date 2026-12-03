@@ -80,4 +80,4 @@ jobs:
         # (absent here) the GPU tests skip themselves as designed. Upstream runs them on lavapipe.
         env:
           WGPU_BACKEND: vulkan
-        run: cargo test --locked -p pilotfx-engine -p pilotfx-ui-egui -p pilotfx-cli --no-fail-fast -- --test-threads=2
+        run: cargo test --locked -p pilotfx-engine -p pilotfx-ui-egui -p pilotfx-cli --no-fail-fast -- --test-threads=1
