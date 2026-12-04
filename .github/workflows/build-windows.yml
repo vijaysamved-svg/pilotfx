@@ -22,9 +22,9 @@ jobs:
       CARGO_TERM_COLOR: always
       CARGO_INCREMENTAL: "0"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Fonts the app builds in (the font pack upstream pins; build time only)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: storytold/craft-fonts
           ref: b076417b5880bd4154bd22f00695b1d28c6bea83
@@ -43,7 +43,7 @@ jobs:
           Copy-Item target/release/pilotfx.exe, target/release/pilotfx-cli.exe, LICENSE-MIT, LICENSE-APACHE, NOTICE, ATTRIBUTION.md, README.md dist/
           Copy-Item -Recurse docs dist/docs
           Get-ChildItem dist | Format-Table Name, Length
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: PilotFX-windows-x64
           path: dist/
@@ -59,9 +59,9 @@ jobs:
       # Windows gives threads a 1 MB stack; the tests expect Linux's 8 MB
       RUST_MIN_STACK: "8388608"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Fonts the app builds in (the font pack upstream pins; build time only)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: storytold/craft-fonts
           ref: b076417b5880bd4154bd22f00695b1d28c6bea83
