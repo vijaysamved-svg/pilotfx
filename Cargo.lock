@@ -1447,7 +1447,7 @@ dependencies = [
 [[package]]
 name = "craft-dpx"
 version = "0.1.0"
-source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=efee3cb106cbc1de93f4c5d294659a1ab2322c02#efee3cb106cbc1de93f4c5d294659a1ab2322c02"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "thiserror 2.0.21",
 ]
@@ -1455,7 +1455,7 @@ dependencies = [
 [[package]]
 name = "craft-dpx"
 version = "0.1.0"
-source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=efee3cb106cbc1de93f4c5d294659a1ab2322c02#efee3cb106cbc1de93f4c5d294659a1ab2322c02"
 dependencies = [
  "thiserror 2.0.21",
 ]
@@ -1746,7 +1746,7 @@ dependencies = [
 [[package]]
 name = "craft-psd"
 version = "0.1.0"
-source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=efee3cb106cbc1de93f4c5d294659a1ab2322c02#efee3cb106cbc1de93f4c5d294659a1ab2322c02"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "encoding_rs",
  "flate2",
@@ -1757,7 +1757,7 @@ dependencies = [
 [[package]]
 name = "craft-psd"
 version = "0.1.0"
-source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=efee3cb106cbc1de93f4c5d294659a1ab2322c02#efee3cb106cbc1de93f4c5d294659a1ab2322c02"
 dependencies = [
  "encoding_rs",
  "flate2",
@@ -2139,7 +2139,7 @@ dependencies = [
 [[package]]
 name = "craft-xml"
 version = "0.1.0"
-source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=efee3cb106cbc1de93f4c5d294659a1ab2322c02#efee3cb106cbc1de93f4c5d294659a1ab2322c02"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "quick-xml 0.41.0",
  "serde",
@@ -2149,7 +2149,7 @@ dependencies = [
 [[package]]
 name = "craft-xml"
 version = "0.1.0"
-source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=efee3cb106cbc1de93f4c5d294659a1ab2322c02#efee3cb106cbc1de93f4c5d294659a1ab2322c02"
 dependencies = [
  "quick-xml 0.41.0",
  "serde",
@@ -2465,645 +2465,6 @@ source = "git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d2
 dependencies = [
  "bytemuck",
  "emath",
-]
-
-[[package]]
-name = "pilotfx"
-version = "0.26.0"
-dependencies = [
- "chrono",
- "cpal",
- "craft-nightly",
- "craft-update",
- "pilotfx-engine",
- "pilotfx-host",
- "pilotfx-ui-egui",
- "eframe",
- "egui",
- "fmv-macos-events",
- "log",
- "muda",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
- "objc2-foundation 0.3.2",
- "pollster 1.0.1",
- "rfd",
- "serde",
- "serde_json",
- "sysinfo",
- "tempfile",
- "thiserror 2.0.21",
- "winit",
- "winresource",
- "winsafe",
- "zbus",
-]
-
-[[package]]
-name = "pilotfx-aep"
-version = "0.26.0"
-dependencies = [
- "craft-aep",
- "craft-mime",
- "pilotfx-color",
- "pilotfx-effects",
- "pilotfx-keyframe",
- "pilotfx-project",
- "pilotfx-time",
- "log",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "pilotfx-automation"
-version = "0.26.0"
-dependencies = [
- "craft-jsonrpc",
- "craft-mime",
- "pilotfx-engine",
- "pilotfx-host",
- "pilotfx-model",
- "pilotfx-script",
- "image",
- "serde_json",
- "tempfile",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "pilotfx-cli"
-version = "0.26.0"
-dependencies = [
- "cpu-time",
- "pilotfx-automation",
- "pilotfx-engine",
- "pilotfx-gpu",
- "pilotfx-host",
- "pilotfx-render",
- "pilotfx-sam2",
- "pilotfx-segment",
- "pilotfx-time",
- "pilotfx-track",
- "pilotfx-ui-egui",
- "image",
- "serde_json",
-]
-
-[[package]]
-name = "pilotfx-color"
-version = "0.26.0"
-dependencies = [
- "proptest",
- "serde",
-]
-
-[[package]]
-name = "pilotfx-effects"
-version = "0.26.0"
-dependencies = [
- "chrono",
- "craft-cms",
- "pilotfx-color",
- "pilotfx-geom",
- "pilotfx-keyframe",
- "pilotfx-project",
- "pilotfx-raster",
- "pilotfx-segment",
- "pilotfx-track",
- "log",
- "rayon",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "pilotfx-engine"
-version = "0.26.0"
-dependencies = [
- "chrono",
- "craft-doc",
- "craft-docpath",
- "pilotfx-aep",
- "pilotfx-color",
- "pilotfx-effects",
- "pilotfx-geom",
- "pilotfx-interchange",
- "pilotfx-keyframe",
- "pilotfx-lottie",
- "pilotfx-media",
- "pilotfx-model",
- "pilotfx-path",
- "pilotfx-pdf",
- "pilotfx-project",
- "pilotfx-psd",
- "pilotfx-raster",
- "pilotfx-render",
- "pilotfx-sam2",
- "pilotfx-segment",
- "pilotfx-svg",
- "pilotfx-text",
- "pilotfx-time",
- "pilotfx-track",
- "exr",
- "image",
- "kurbo",
- "log",
- "memory-stats",
- "rayon",
- "same-file",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "thiserror 2.0.21",
- "web-time",
-]
-
-[[package]]
-name = "pilotfx-export"
-version = "0.26.0"
-dependencies = [
- "craft-audio",
- "craft-exr 0.1.0 (git+https://github.com/vijaysamved-svg/pilot-libs?rev=b264f5a27984ca5c70dc9bd25927d686c17b4d64)",
- "craft-gif",
- "craft-media",
- "craft-tga",
- "craft-video",
- "pilotfx-color",
- "pilotfx-effects",
- "pilotfx-keyframe",
- "pilotfx-media",
- "pilotfx-project",
- "pilotfx-raster",
- "pilotfx-render",
- "pilotfx-time",
- "exr",
- "gif",
- "image",
- "log",
- "rayon",
- "tempfile",
- "thiserror 2.0.21",
- "web-time",
-]
-
-[[package]]
-name = "pilotfx-expr"
-version = "0.26.0"
-dependencies = [
- "boa_engine",
- "pilotfx-color",
- "pilotfx-effects",
- "pilotfx-geom",
- "pilotfx-keyframe",
- "pilotfx-path",
- "pilotfx-project",
- "pilotfx-render",
- "pilotfx-text",
- "pilotfx-time",
- "serde_json",
-]
-
-[[package]]
-name = "pilotfx-geom"
-version = "0.26.0"
-dependencies = [
- "proptest",
- "serde",
-]
-
-[[package]]
-name = "pilotfx-gpu"
-version = "0.26.0"
-dependencies = [
- "bytemuck",
- "pilotfx-color",
- "pilotfx-effects",
- "pilotfx-geom",
- "pilotfx-keyframe",
- "pilotfx-project",
- "pilotfx-raster",
- "pilotfx-render",
- "pilotfx-text",
- "pilotfx-time",
- "js-sys",
- "log",
- "pollster 1.0.1",
- "rayon",
- "wasm-bindgen",
- "web-time",
- "wgpu",
- "windows-registry",
-]
-
-[[package]]
-name = "pilotfx-helper-host"
-version = "0.26.0"
-dependencies = [
- "bytemuck",
- "pilotfx-effects",
- "log",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "pilotfx-host"
-version = "0.26.0"
-dependencies = [
- "craft-vectorcraft-format",
- "pilotfx-engine",
- "pilotfx-export",
- "pilotfx-expr",
- "pilotfx-helper-host",
- "pilotfx-interchange",
- "pilotfx-media",
- "pilotfx-pdf",
- "pilotfx-plugin",
- "pilotfx-project",
- "pilotfx-psd",
- "pilotfx-raster",
- "pilotfx-script",
- "pilotfx-svg",
- "pilotfx-time",
- "exr",
- "gif",
- "image",
- "log",
- "rayon",
- "serde_json",
- "tempfile",
-]
-
-[[package]]
-name = "pilotfx-interchange"
-version = "0.26.0"
-dependencies = [
- "craft-timeline",
- "pilotfx-color",
- "pilotfx-keyframe",
- "pilotfx-project",
- "pilotfx-time",
- "filmcraft-color",
- "filmcraft-geom",
- "filmcraft-interchange",
- "filmcraft-media",
- "filmcraft-project",
- "filmcraft-time",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "pilotfx-keyframe"
-version = "0.26.0"
-dependencies = [
- "pilotfx-color",
- "pilotfx-geom",
- "pilotfx-time",
- "proptest",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "pilotfx-lottie"
-version = "0.26.0"
-dependencies = [
- "craft-docpath",
- "craft-lottie",
- "pilotfx-color",
- "pilotfx-effects",
- "pilotfx-keyframe",
- "pilotfx-path",
- "pilotfx-project",
- "pilotfx-render",
- "pilotfx-text",
- "pilotfx-time",
- "kurbo",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "pilotfx-media"
-version = "0.26.0"
-dependencies = [
- "craft-audio",
- "craft-color",
- "craft-doc",
- "craft-docpath",
- "craft-dpx 0.1.0 (git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c)",
- "craft-exr 0.1.0 (git+https://github.com/vijaysamved-svg/pilot-libs?rev=b264f5a27984ca5c70dc9bd25927d686c17b4d64)",
- "craft-frame",
- "craft-gif",
- "craft-media",
- "craft-media-source",
- "craft-time",
- "craft-video",
- "craft-webp",
- "pilotfx-color",
- "pilotfx-effects",
- "pilotfx-model",
- "pilotfx-pdf",
- "pilotfx-project",
- "pilotfx-psd",
- "pilotfx-raster",
- "pilotfx-render",
- "pilotfx-svg",
- "pilotfx-time",
- "exr",
- "filmcraft-codecs",
- "filmcraft-color",
- "filmcraft-frame",
- "filmcraft-media",
- "filmcraft-time",
- "gif",
- "half",
- "image",
- "log",
- "rayon",
- "serde_json",
- "tempfile",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "pilotfx-model"
-version = "0.26.0"
-dependencies = [
- "craft-mesh",
- "pilotfx-geom",
- "image",
- "log",
- "serde",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "pilotfx-path"
-version = "0.26.0"
-dependencies = [
- "pilotfx-geom",
- "pilotfx-keyframe",
- "pilotfx-raster",
- "kurbo",
- "linesweeper",
- "log",
- "tiny-skia 0.12.0",
-]
-
-[[package]]
-name = "pilotfx-pdf"
-version = "0.26.0"
-dependencies = [
- "craft-doc",
- "craft-pdf",
- "craft-ps",
- "craft-vectorcraft-format",
- "pilotfx-raster",
- "pilotfx-svg",
- "pilotfx-text",
- "flate2",
- "image",
- "kurbo",
- "miniz_oxide 0.9.1",
- "serde_json",
- "skrifa 0.44.0",
- "wasm-bindgen-test",
- "zune-jpeg",
-]
-
-[[package]]
-name = "pilotfx-plugin"
-version = "0.26.0"
-dependencies = [
- "pilotfx-effects",
- "pilotfx-keyframe",
- "pilotfx-project",
- "pilotfx-raster",
- "serde_json",
- "wasmi",
-]
-
-[[package]]
-name = "pilotfx-project"
-version = "0.26.0"
-dependencies = [
- "craft-ecproj-format",
- "pilotfx-color",
- "pilotfx-geom",
- "pilotfx-keyframe",
- "pilotfx-time",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "pilotfx-psd"
-version = "0.26.0"
-dependencies = [
- "craft-codepage",
- "craft-psd 0.1.0 (git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c)",
- "miniz_oxide 0.9.1",
-]
-
-[[package]]
-name = "pilotfx-raster"
-version = "0.26.0"
-dependencies = [
- "craft-exr 0.1.0 (git+https://github.com/vijaysamved-svg/pilot-libs?rev=b264f5a27984ca5c70dc9bd25927d686c17b4d64)",
- "pilotfx-color",
- "pilotfx-geom",
- "rayon",
- "tempfile",
-]
-
-[[package]]
-name = "pilotfx-render"
-version = "0.26.0"
-dependencies = [
- "pilotfx-color",
- "pilotfx-effects",
- "pilotfx-geom",
- "pilotfx-keyframe",
- "pilotfx-model",
- "pilotfx-path",
- "pilotfx-project",
- "pilotfx-raster",
- "pilotfx-text",
- "pilotfx-time",
- "half",
- "kurbo",
- "log",
- "lz4_flex",
- "rayon",
- "serde",
- "tempfile",
- "web-time",
-]
-
-[[package]]
-name = "pilotfx-sam2"
-version = "0.26.0"
-dependencies = [
- "bytemuck",
- "candle-core",
- "candle-nn",
- "pilotfx-segment",
- "half",
- "log",
- "pollster 1.0.1",
- "rayon",
- "wgpu",
-]
-
-[[package]]
-name = "pilotfx-script"
-version = "0.26.0"
-dependencies = [
- "boa_engine",
- "pilotfx-engine",
- "pilotfx-expr",
- "pilotfx-keyframe",
- "pilotfx-path",
- "pilotfx-project",
- "pilotfx-psd",
- "pilotfx-render",
- "pilotfx-time",
- "serde_json",
- "socket2",
- "web-time",
-]
-
-[[package]]
-name = "pilotfx-segment"
-version = "0.26.0"
-dependencies = [
- "miniz_oxide 0.9.1",
- "ndarray",
- "rayon",
-]
-
-[[package]]
-name = "pilotfx-svg"
-version = "0.26.0"
-dependencies = [
- "craft-svg",
- "pilotfx-geom",
- "pilotfx-path",
- "pilotfx-raster",
- "kurbo",
- "log",
- "rayon",
- "roxmltree",
-]
-
-[[package]]
-name = "pilotfx-text"
-version = "0.26.0"
-dependencies = [
- "pilotfx-keyframe",
- "harfrust 0.12.0",
- "kurbo",
- "skrifa 0.44.0",
- "unicode-bidi",
- "unicode-linebreak",
-]
-
-[[package]]
-name = "pilotfx-time"
-version = "0.26.0"
-dependencies = [
- "proptest",
- "serde",
-]
-
-[[package]]
-name = "pilotfx-track"
-version = "0.26.0"
-dependencies = [
- "craft-mime",
- "pilotfx-raster",
- "pilotfx-segment",
- "rayon",
- "serde",
- "serde_json",
- "web-time",
-]
-
-[[package]]
-name = "pilotfx-ui-egui"
-version = "0.26.0"
-dependencies = [
- "bytemuck",
- "chrono",
- "craft-behavior",
- "craft-host",
- "craft-keymap",
- "craft-mime",
- "craft-theme",
- "craft-ui",
- "craft-update",
- "craft-window",
- "pilotfx-color",
- "pilotfx-engine",
- "pilotfx-geom",
- "pilotfx-gpu",
- "pilotfx-host",
- "pilotfx-keyframe",
- "pilotfx-media",
- "pilotfx-path",
- "pilotfx-project",
- "pilotfx-render",
- "pilotfx-segment",
- "pilotfx-text",
- "pilotfx-time",
- "pilotfx-ui-egui",
- "eframe",
- "egui",
- "egui_extras",
- "egui_kittest",
- "exr",
- "half",
- "image",
- "kurbo",
- "log",
- "pollster 1.0.1",
- "rayon",
- "serde",
- "serde_json",
- "sys-locale",
- "tempfile",
- "toml",
- "web-time",
-]
-
-[[package]]
-name = "pilotfx-web"
-version = "0.26.0"
-dependencies = [
- "pilotfx-engine",
- "pilotfx-export",
- "pilotfx-expr",
- "pilotfx-gpu",
- "pilotfx-host",
- "pilotfx-media",
- "pilotfx-ui-egui",
- "eframe",
- "egui",
- "js-sys",
- "log",
- "serde",
- "serde_json",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "web-sys",
- "web-time",
 ]
 
 [[package]]
@@ -6231,6 +5592,645 @@ name = "pico-args"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5be167a7af36ee22fe3115051bc51f6e6c7054c9348e28deb4f49bd6f705a315"
+
+[[package]]
+name = "pilotfx"
+version = "0.26.0"
+dependencies = [
+ "chrono",
+ "cpal",
+ "craft-nightly",
+ "craft-update",
+ "eframe",
+ "egui",
+ "fmv-macos-events",
+ "log",
+ "muda",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "pilotfx-engine",
+ "pilotfx-host",
+ "pilotfx-ui-egui",
+ "pollster 1.0.1",
+ "rfd",
+ "serde",
+ "serde_json",
+ "sysinfo",
+ "tempfile",
+ "thiserror 2.0.21",
+ "winit",
+ "winresource",
+ "winsafe",
+ "zbus",
+]
+
+[[package]]
+name = "pilotfx-aep"
+version = "0.26.0"
+dependencies = [
+ "craft-aep",
+ "craft-mime",
+ "log",
+ "pilotfx-color",
+ "pilotfx-effects",
+ "pilotfx-keyframe",
+ "pilotfx-project",
+ "pilotfx-time",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "pilotfx-automation"
+version = "0.26.0"
+dependencies = [
+ "craft-jsonrpc",
+ "craft-mime",
+ "image",
+ "pilotfx-engine",
+ "pilotfx-host",
+ "pilotfx-model",
+ "pilotfx-script",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "pilotfx-cli"
+version = "0.26.0"
+dependencies = [
+ "cpu-time",
+ "image",
+ "pilotfx-automation",
+ "pilotfx-engine",
+ "pilotfx-gpu",
+ "pilotfx-host",
+ "pilotfx-render",
+ "pilotfx-sam2",
+ "pilotfx-segment",
+ "pilotfx-time",
+ "pilotfx-track",
+ "pilotfx-ui-egui",
+ "serde_json",
+]
+
+[[package]]
+name = "pilotfx-color"
+version = "0.26.0"
+dependencies = [
+ "proptest",
+ "serde",
+]
+
+[[package]]
+name = "pilotfx-effects"
+version = "0.26.0"
+dependencies = [
+ "chrono",
+ "craft-cms",
+ "log",
+ "pilotfx-color",
+ "pilotfx-geom",
+ "pilotfx-keyframe",
+ "pilotfx-project",
+ "pilotfx-raster",
+ "pilotfx-segment",
+ "pilotfx-track",
+ "rayon",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "pilotfx-engine"
+version = "0.26.0"
+dependencies = [
+ "chrono",
+ "craft-doc",
+ "craft-docpath",
+ "exr",
+ "image",
+ "kurbo",
+ "log",
+ "memory-stats",
+ "pilotfx-aep",
+ "pilotfx-color",
+ "pilotfx-effects",
+ "pilotfx-geom",
+ "pilotfx-interchange",
+ "pilotfx-keyframe",
+ "pilotfx-lottie",
+ "pilotfx-media",
+ "pilotfx-model",
+ "pilotfx-path",
+ "pilotfx-pdf",
+ "pilotfx-project",
+ "pilotfx-psd",
+ "pilotfx-raster",
+ "pilotfx-render",
+ "pilotfx-sam2",
+ "pilotfx-segment",
+ "pilotfx-svg",
+ "pilotfx-text",
+ "pilotfx-time",
+ "pilotfx-track",
+ "rayon",
+ "same-file",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror 2.0.21",
+ "web-time",
+]
+
+[[package]]
+name = "pilotfx-export"
+version = "0.26.0"
+dependencies = [
+ "craft-audio",
+ "craft-exr 0.1.0 (git+https://github.com/vijaysamved-svg/pilot-libs?rev=b264f5a27984ca5c70dc9bd25927d686c17b4d64)",
+ "craft-gif",
+ "craft-media",
+ "craft-tga",
+ "craft-video",
+ "exr",
+ "gif",
+ "image",
+ "log",
+ "pilotfx-color",
+ "pilotfx-effects",
+ "pilotfx-keyframe",
+ "pilotfx-media",
+ "pilotfx-project",
+ "pilotfx-raster",
+ "pilotfx-render",
+ "pilotfx-time",
+ "rayon",
+ "tempfile",
+ "thiserror 2.0.21",
+ "web-time",
+]
+
+[[package]]
+name = "pilotfx-expr"
+version = "0.26.0"
+dependencies = [
+ "boa_engine",
+ "pilotfx-color",
+ "pilotfx-effects",
+ "pilotfx-geom",
+ "pilotfx-keyframe",
+ "pilotfx-path",
+ "pilotfx-project",
+ "pilotfx-render",
+ "pilotfx-text",
+ "pilotfx-time",
+ "serde_json",
+]
+
+[[package]]
+name = "pilotfx-geom"
+version = "0.26.0"
+dependencies = [
+ "proptest",
+ "serde",
+]
+
+[[package]]
+name = "pilotfx-gpu"
+version = "0.26.0"
+dependencies = [
+ "bytemuck",
+ "js-sys",
+ "log",
+ "pilotfx-color",
+ "pilotfx-effects",
+ "pilotfx-geom",
+ "pilotfx-keyframe",
+ "pilotfx-project",
+ "pilotfx-raster",
+ "pilotfx-render",
+ "pilotfx-text",
+ "pilotfx-time",
+ "pollster 1.0.1",
+ "rayon",
+ "wasm-bindgen",
+ "web-time",
+ "wgpu",
+ "windows-registry",
+]
+
+[[package]]
+name = "pilotfx-helper-host"
+version = "0.26.0"
+dependencies = [
+ "bytemuck",
+ "log",
+ "pilotfx-effects",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "pilotfx-host"
+version = "0.26.0"
+dependencies = [
+ "craft-vectorcraft-format",
+ "exr",
+ "gif",
+ "image",
+ "log",
+ "pilotfx-engine",
+ "pilotfx-export",
+ "pilotfx-expr",
+ "pilotfx-helper-host",
+ "pilotfx-interchange",
+ "pilotfx-media",
+ "pilotfx-pdf",
+ "pilotfx-plugin",
+ "pilotfx-project",
+ "pilotfx-psd",
+ "pilotfx-raster",
+ "pilotfx-script",
+ "pilotfx-svg",
+ "pilotfx-time",
+ "rayon",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
+name = "pilotfx-interchange"
+version = "0.26.0"
+dependencies = [
+ "craft-timeline",
+ "filmcraft-color",
+ "filmcraft-geom",
+ "filmcraft-interchange",
+ "filmcraft-media",
+ "filmcraft-project",
+ "filmcraft-time",
+ "pilotfx-color",
+ "pilotfx-keyframe",
+ "pilotfx-project",
+ "pilotfx-time",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "pilotfx-keyframe"
+version = "0.26.0"
+dependencies = [
+ "pilotfx-color",
+ "pilotfx-geom",
+ "pilotfx-time",
+ "proptest",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "pilotfx-lottie"
+version = "0.26.0"
+dependencies = [
+ "craft-docpath",
+ "craft-lottie",
+ "kurbo",
+ "pilotfx-color",
+ "pilotfx-effects",
+ "pilotfx-keyframe",
+ "pilotfx-path",
+ "pilotfx-project",
+ "pilotfx-render",
+ "pilotfx-text",
+ "pilotfx-time",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "pilotfx-media"
+version = "0.26.0"
+dependencies = [
+ "craft-audio",
+ "craft-color",
+ "craft-doc",
+ "craft-docpath",
+ "craft-dpx 0.1.0 (git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c)",
+ "craft-exr 0.1.0 (git+https://github.com/vijaysamved-svg/pilot-libs?rev=b264f5a27984ca5c70dc9bd25927d686c17b4d64)",
+ "craft-frame",
+ "craft-gif",
+ "craft-media",
+ "craft-media-source",
+ "craft-time",
+ "craft-video",
+ "craft-webp",
+ "exr",
+ "filmcraft-codecs",
+ "filmcraft-color",
+ "filmcraft-frame",
+ "filmcraft-media",
+ "filmcraft-time",
+ "gif",
+ "half",
+ "image",
+ "log",
+ "pilotfx-color",
+ "pilotfx-effects",
+ "pilotfx-model",
+ "pilotfx-pdf",
+ "pilotfx-project",
+ "pilotfx-psd",
+ "pilotfx-raster",
+ "pilotfx-render",
+ "pilotfx-svg",
+ "pilotfx-time",
+ "rayon",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "pilotfx-model"
+version = "0.26.0"
+dependencies = [
+ "craft-mesh",
+ "image",
+ "log",
+ "pilotfx-geom",
+ "serde",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "pilotfx-path"
+version = "0.26.0"
+dependencies = [
+ "kurbo",
+ "linesweeper",
+ "log",
+ "pilotfx-geom",
+ "pilotfx-keyframe",
+ "pilotfx-raster",
+ "tiny-skia 0.12.0",
+]
+
+[[package]]
+name = "pilotfx-pdf"
+version = "0.26.0"
+dependencies = [
+ "craft-doc",
+ "craft-pdf",
+ "craft-ps",
+ "craft-vectorcraft-format",
+ "flate2",
+ "image",
+ "kurbo",
+ "miniz_oxide 0.9.1",
+ "pilotfx-raster",
+ "pilotfx-svg",
+ "pilotfx-text",
+ "serde_json",
+ "skrifa 0.44.0",
+ "wasm-bindgen-test",
+ "zune-jpeg",
+]
+
+[[package]]
+name = "pilotfx-plugin"
+version = "0.26.0"
+dependencies = [
+ "pilotfx-effects",
+ "pilotfx-keyframe",
+ "pilotfx-project",
+ "pilotfx-raster",
+ "serde_json",
+ "wasmi",
+]
+
+[[package]]
+name = "pilotfx-project"
+version = "0.26.0"
+dependencies = [
+ "craft-ecproj-format",
+ "pilotfx-color",
+ "pilotfx-geom",
+ "pilotfx-keyframe",
+ "pilotfx-time",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "pilotfx-psd"
+version = "0.26.0"
+dependencies = [
+ "craft-codepage",
+ "craft-psd 0.1.0 (git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c)",
+ "miniz_oxide 0.9.1",
+]
+
+[[package]]
+name = "pilotfx-raster"
+version = "0.26.0"
+dependencies = [
+ "craft-exr 0.1.0 (git+https://github.com/vijaysamved-svg/pilot-libs?rev=b264f5a27984ca5c70dc9bd25927d686c17b4d64)",
+ "pilotfx-color",
+ "pilotfx-geom",
+ "rayon",
+ "tempfile",
+]
+
+[[package]]
+name = "pilotfx-render"
+version = "0.26.0"
+dependencies = [
+ "half",
+ "kurbo",
+ "log",
+ "lz4_flex",
+ "pilotfx-color",
+ "pilotfx-effects",
+ "pilotfx-geom",
+ "pilotfx-keyframe",
+ "pilotfx-model",
+ "pilotfx-path",
+ "pilotfx-project",
+ "pilotfx-raster",
+ "pilotfx-text",
+ "pilotfx-time",
+ "rayon",
+ "serde",
+ "tempfile",
+ "web-time",
+]
+
+[[package]]
+name = "pilotfx-sam2"
+version = "0.26.0"
+dependencies = [
+ "bytemuck",
+ "candle-core",
+ "candle-nn",
+ "half",
+ "log",
+ "pilotfx-segment",
+ "pollster 1.0.1",
+ "rayon",
+ "wgpu",
+]
+
+[[package]]
+name = "pilotfx-script"
+version = "0.26.0"
+dependencies = [
+ "boa_engine",
+ "pilotfx-engine",
+ "pilotfx-expr",
+ "pilotfx-keyframe",
+ "pilotfx-path",
+ "pilotfx-project",
+ "pilotfx-psd",
+ "pilotfx-render",
+ "pilotfx-time",
+ "serde_json",
+ "socket2",
+ "web-time",
+]
+
+[[package]]
+name = "pilotfx-segment"
+version = "0.26.0"
+dependencies = [
+ "miniz_oxide 0.9.1",
+ "ndarray",
+ "rayon",
+]
+
+[[package]]
+name = "pilotfx-svg"
+version = "0.26.0"
+dependencies = [
+ "craft-svg",
+ "kurbo",
+ "log",
+ "pilotfx-geom",
+ "pilotfx-path",
+ "pilotfx-raster",
+ "rayon",
+ "roxmltree",
+]
+
+[[package]]
+name = "pilotfx-text"
+version = "0.26.0"
+dependencies = [
+ "harfrust 0.12.0",
+ "kurbo",
+ "pilotfx-keyframe",
+ "skrifa 0.44.0",
+ "unicode-bidi",
+ "unicode-linebreak",
+]
+
+[[package]]
+name = "pilotfx-time"
+version = "0.26.0"
+dependencies = [
+ "proptest",
+ "serde",
+]
+
+[[package]]
+name = "pilotfx-track"
+version = "0.26.0"
+dependencies = [
+ "craft-mime",
+ "pilotfx-raster",
+ "pilotfx-segment",
+ "rayon",
+ "serde",
+ "serde_json",
+ "web-time",
+]
+
+[[package]]
+name = "pilotfx-ui-egui"
+version = "0.26.0"
+dependencies = [
+ "bytemuck",
+ "chrono",
+ "craft-behavior",
+ "craft-host",
+ "craft-keymap",
+ "craft-mime",
+ "craft-theme",
+ "craft-ui",
+ "craft-update",
+ "craft-window",
+ "eframe",
+ "egui",
+ "egui_extras",
+ "egui_kittest",
+ "exr",
+ "half",
+ "image",
+ "kurbo",
+ "log",
+ "pilotfx-color",
+ "pilotfx-engine",
+ "pilotfx-geom",
+ "pilotfx-gpu",
+ "pilotfx-host",
+ "pilotfx-keyframe",
+ "pilotfx-media",
+ "pilotfx-path",
+ "pilotfx-project",
+ "pilotfx-render",
+ "pilotfx-segment",
+ "pilotfx-text",
+ "pilotfx-time",
+ "pilotfx-ui-egui",
+ "pollster 1.0.1",
+ "rayon",
+ "serde",
+ "serde_json",
+ "sys-locale",
+ "tempfile",
+ "toml",
+ "web-time",
+]
+
+[[package]]
+name = "pilotfx-web"
+version = "0.26.0"
+dependencies = [
+ "eframe",
+ "egui",
+ "js-sys",
+ "log",
+ "pilotfx-engine",
+ "pilotfx-export",
+ "pilotfx-expr",
+ "pilotfx-gpu",
+ "pilotfx-host",
+ "pilotfx-media",
+ "pilotfx-ui-egui",
+ "serde",
+ "serde_json",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+ "web-time",
+]
 
 [[package]]
 name = "pin-project"
