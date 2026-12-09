@@ -257,6 +257,7 @@ fn a_lost_device_draws_nothing_autosaves_and_closes() {
 /// goes through the display pass on egui-wgpu's device, so -2 EV still shows it white and -4 EV
 /// a quarter of white (the 8-bit viewer showed a sixteenth of white there).
 #[test]
+#[cfg_attr(windows, ignore = "Windows test machines have only the WARP software adapter, which has no display pass for 32 bpc frames")]
 fn the_viewer_exposes_32_bpc_frames_on_the_gpu() {
     let _device = crate::gpu_test::lock();
     if !any_adapter() {
