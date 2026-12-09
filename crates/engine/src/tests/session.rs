@@ -509,14 +509,11 @@ fn save_and_open_roundtrip() {
 }
 
 #[test]
-fn help_links_are_offline() {
-    // PilotFX (DeskPilot Studio) has no community or web pages: these commands open nothing.
-    let mut s = Session::default();
-    s.drain_events();
+fn no_community_or_web_link_commands() {
+    // PilotFX (DeskPilot Studio) has no community or web pages, so it has no commands for them.
     for c in ["help.discord", "help.website", "help.appPage", "help.github", "help.onlineTutorials", "help.reportIssue", "help.sibling"] {
-        assert_eq!(s.execute(c, json!({})).unwrap()["available"], false, "{c}");
+        assert!(crate::commands::find(c).is_none(), "{c}");
     }
-    assert!(!s.drain_events().iter().any(|e| matches!(e, crate::Event::OpenUrl(_))));
 }
 
 /// Every Help ▸ documentation page opens a file that is in the repository (#2696: Expression Reference opened a 404).

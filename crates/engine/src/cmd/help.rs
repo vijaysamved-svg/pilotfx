@@ -12,14 +12,6 @@ fn open(s: &mut Session, url: String) -> Result<Value> {
 
 /// PilotFX is part of DeskPilot Studio and works fully offline: it has no community, website or
 /// online pages to open, so these commands only say so (they stay for scripts that call them).
-fn offline(_s: &mut Session) -> Result<Value> {
-    Ok(json!({"available": false, "note": "PilotFX works offline as part of DeskPilot Studio; there is no online page."}))
-}
-
-fn sibling(s: &mut Session, _p: &Value) -> Result<Value> {
-    offline(s)
-}
-
 /// The docs folder shipped next to pilotfx.exe (DeskPilot copies it there).
 fn local_docs() -> std::path::PathBuf {
     std::env::current_exe().ok().and_then(|e| e.parent().map(|d| d.join("docs"))).unwrap_or_else(|| std::path::PathBuf::from("docs"))
@@ -42,25 +34,10 @@ fn docs(s: &mut Session, p: &Value) -> Result<Value> {
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         cmd!("help.docs", "PilotFX Help...", [], Some("F1"), "{page?: help|scripting|expressions|effects|agents}", always, docs),
-        cmd!("help.discord", "Join the DeskPilot Discord...", [], None, "{}", always, |s, _| offline(s)),
-        cmd!("help.website", "DeskPilot Website", [], None, "{}", always, |s, _| offline(s)),
-        cmd!("help.appPage", "PilotFX Home Page", [], None, "{}", always, |s, _| offline(s)),
-        cmd!("help.github", "PilotFX on GitHub", [], None, "{}", always, |s, _| offline(s)),
-        cmd!("help.onlineTutorials", "Online Tutorials...", [], None, "{}", always, |s, _| offline(s)),
         cmd!("help.inAppTutorials", "In-App Tutorials...", ["Help"], None, "{} → the Home screen's Learn tab", always, |s, p| super::frontend(
             s,
             "help.inAppTutorials",
             p
         )),
-        cmd!("help.reportIssue", "Provide Feedback...", [], None, "{}", always, |s, _| offline(s)),
-        cmd!(
-            "help.sibling",
-            "Other DeskPilot Apps",
-            [],
-            None,
-            "{app: pilotphoto|pilotvector|pilotfilm|pilotlight|pilotpdf|pilotdesign, kind?: page|github}",
-            always,
-            sibling
-        ),
     ]
 }
