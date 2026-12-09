@@ -254,3 +254,24 @@ eframe = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f3048
 # Patch a crate only together with the dependency that needs it: an unused patch makes the Nix
 # build, which uses vendored sources, fail (`cargo xtask lock-patches`).
 winit = { git = "https://github.com/storytold/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }
+
+# Upstream parts this app uses (storytold/filmcraft, vectorcraft, egui) ask for storytold/craft-libs themselves:
+# they get our fork too, at the branded copy of the same version, so there is one copy of each library.
+[patch."https://github.com/storytold/craft-libs"]
+craft-aaf = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-audio = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-cfb = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-dpx = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-exr = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-hdr = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-jpeg = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-media = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-media-source = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-psd = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-raw = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-sniff = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-tga = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-tiff = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-timeline = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-video = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-y4m = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
