@@ -84,4 +84,9 @@ jobs:
         # (absent here) the GPU tests skip themselves as designed. Upstream runs them on lavapipe.
         env:
           WGPU_BACKEND: vulkan
-        run: cargo nextest run --locked -p pilotfx-engine -p pilotfx-ui-egui -p pilotfx-cli --no-fail-fast --test-threads 2
+        run: cargo nextest run --locked -p pilotfx-engine -p pilotfx-ui-egui -p pilotfx-cli --no-fail-fast --test-threads 2 -E 'not (package(pilotfx-ui-egui) & binary(it) & test(/^ui_(gpu|graph_theme|marker_names|roto_objects|roto_span_confidence|scriptui|viewer)::/))'
+      - name: Run the screen tests that need a graphics adapter
+        # These draw the interface through wgpu and need an adapter: Windows' built-in software one (DX12 WARP).
+        env:
+          WGPU_BACKEND: dx12
+        run: cargo nextest run --locked -p pilotfx-ui-egui --no-fail-fast --test-threads 1 -E 'binary(it) & test(/^ui_(gpu|graph_theme|marker_names|roto_objects|roto_span_confidence|scriptui|viewer)::/)'
