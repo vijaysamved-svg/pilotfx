@@ -11,29 +11,29 @@ rust-version = "1.95"
 repository = "https://github.com/storytold/effectcraft"
 
 [workspace.dependencies]
-craft-timeline = { git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", default-features = false }
-craft-mime = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-pdf = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", version = "=0.1.0", default-features = false, features = ["read"] }
-craft-docpath = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-jsonrpc = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-ecproj-format = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-dpx = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-ps = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", default-features = false, features = ["read"] }
-craft-exr = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "241ed3863a4a269b414ace0faa41d4ee7a6a48a5" }
-craft-gif = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-tga = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
-craft-psd = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-codepage = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-svg = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-webp = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-lottie = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-mesh = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", default-features = false, features = ["stl", "obj", "gltf", "fbx"] }
-craft-aep = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-doc = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-vectorcraft-format = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-timeline = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02", default-features = false }
+craft-mime = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
+craft-pdf = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c", version = "=0.1.0", default-features = false, features = ["read"] }
+craft-docpath = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
+craft-jsonrpc = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
+craft-ecproj-format = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
+craft-dpx = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
+craft-ps = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c", default-features = false, features = ["read"] }
+craft-exr = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "b264f5a27984ca5c70dc9bd25927d686c17b4d64" }
+craft-gif = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
+craft-tga = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-psd = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
+craft-codepage = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
+craft-svg = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
+craft-webp = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
+craft-lottie = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
+craft-mesh = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c", default-features = false, features = ["stl", "obj", "gltf", "fbx"] }
+craft-aep = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
+craft-doc = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
+craft-vectorcraft-format = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
 # craft-update: app-specific pretend versions apply to startup and manual checks.
-craft-update = { git = "https://github.com/storytold/craft-libs", version = "=0.1.0", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", features = ["ui"] }
-craft-nightly = { git = "https://github.com/storytold/craft-libs", rev = "1f6c3a21f85ed96f8fd4ddd5a959d4e1edbedb24" }
+craft-update = { git = "https://github.com/vijaysamved-svg/pilot-libs", version = "=0.1.0", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c", features = ["ui"] }
+craft-nightly = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "551a42b765aacfde85b4426d293262d2e3dbbf3f" }
 # internal
 pilotfx-time = { path = "crates/time" }
 pilotfx-geom = { path = "crates/geom" }
@@ -99,13 +99,13 @@ tempfile = "3.27"
 
 # codecs + containers shared by the DeskPilot apps (crates/media, crates/export); keep all in sync, with
 # filmcraft-media's craft-libs rev: their types cross between the two.
-craft-media = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", default-features = false, features = ["isobmff", "matroska"] }
-craft-media-source = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
-craft-frame = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
-craft-color = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
-craft-time = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
-craft-audio = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", default-features = false, features = ["aac-decode", "aac-encode", "alac-decode", "opus-decode", "opus-encode", "ac3-decode", "mp3-decode", "mpa-decode"] }
-craft-video = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", features = ["h264-decode", "h264-encode", "prores", "hevc-encode", "vp9-encode", "av1", "threads"] }
+craft-media = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02", default-features = false, features = ["isobmff", "matroska"] }
+craft-media-source = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-frame = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-color = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-time = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02" }
+craft-audio = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02", default-features = false, features = ["aac-decode", "aac-encode", "alac-decode", "opus-decode", "opus-encode", "ac3-decode", "mp3-decode", "mpa-decode"] }
+craft-video = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "efee3cb106cbc1de93f4c5d294659a1ab2322c02", features = ["h264-decode", "h264-encode", "prores", "hevc-encode", "vp9-encode", "av1", "threads"] }
 
 # footage decoding: PilotFilm's pure-Rust crates, pinned to a revision (plan/adr/0001).
 # Only `crates/media`, `crates/export` and `crates/interchange` may depend on these.
@@ -128,12 +128,12 @@ half = "2.7"
 # ui
 # Shared frontend components; keep this dependency above the engine boundary.
 # Shared UI and the complete egui family select reviewed immutable commits below.
-craft-ui = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-behavior = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-host = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-keymap = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-theme = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-window = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-ui = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
+craft-behavior = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
+craft-host = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
+craft-keymap = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
+craft-theme = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
+craft-window = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }
 # `default_fonts` and `monochrome_emoji_fonts` are explicit: the app's `FontDefinitions::default()`
 # and its `✔`/`▣` chrome glyphs need both, and kittest's own dev-dependencies do not propagate.
 egui = { version = "0.37", default-features = false, features = ["default_fonts", "monochrome_emoji_fonts"] }
@@ -238,8 +238,8 @@ lto = "thin"
 codegen-units = 1
 
 [patch.crates-io]
-hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", version = "=0.7.2" }
-hayro-jbig2 = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", version = "=0.3.0" }
+hayro-syntax = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c", version = "=0.7.2" }
+hayro-jbig2 = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c", version = "=0.3.0" }
 ecolor = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
 emath = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
 epaint = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
