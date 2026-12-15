@@ -33,4 +33,4 @@ PilotFX is young and in alpha. It cannot open After Effects projects (`.aep`), a
 
 ## Get help
 
-Ask in [Discord](https://github.com/storytold) or open an issue in the [issue tracker](https://github.com/storytold/effectcraft/issues). Say which version and which system you use.
+Open an issue in the [issue tracker](https://github.com/storytold/effectcraft/issues). Say which version and which system you use.

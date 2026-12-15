@@ -511,7 +511,7 @@ fn save_and_open_roundtrip() {
 #[test]
 fn no_community_or_web_link_commands() {
     // PilotFX (DeskPilot Studio) has no community or web pages, so it has no commands for them.
-    for c in ["help.discord", "help.website", "help.appPage", "help.github", "help.onlineTutorials", "help.reportIssue", "help.sibling"] {
+    for c in ["help.website", "help.appPage", "help.github", "help.onlineTutorials", "help.reportIssue", "help.sibling"] {
         assert!(crate::commands::find(c).is_none(), "{c}");
     }
 }

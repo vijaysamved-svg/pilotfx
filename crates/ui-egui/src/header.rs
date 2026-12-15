@@ -1,5 +1,4 @@
-//! The Tools bar: home, the tool slots, tool options, snapping, workspaces and the community
-//! buttons (Discord is always one click away).
+//! The Tools bar: home, the tool slots, tool options, snapping and workspaces.
 
 use crate::i18n::{tr, tr_args};
 use egui::{Align2, Color32, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
@@ -18,7 +17,7 @@ use pilotfx_engine::viewer as vw;
 
 /// Draws the Tools bar into `rect`: brand (About), Home, the tool slots with their fly-out
 /// menus and press-and-hold picks, options for the active tool (shape paint, puppet, roto),
-/// Snapping, then Discord, GitHub, website, appearance and workspace controls. Clicks apply
+/// Snapping, then appearance and workspace controls. Clicks apply
 /// tool, dialog, theme and workspace changes to `app` or run their commands.
 pub fn show(app: &mut PilotfxApp, ui: &mut egui::Ui, rect: Rect) {
     let t = app.tokens;
@@ -295,7 +294,7 @@ fn right_side(app: &mut PilotfxApp, ui: &mut egui::Ui, p: &egui::Painter, rect: 
     workspace_tabs(app, ui, p, rx, left, cy);
 }
 
-/// The Discord pill and the GitHub and website buttons, right to left from `rx`; returns the new `rx`.
+/// The community and web buttons, right to left from `rx` (none in DeskPilot Studio); returns the new `rx`.
 fn community_buttons(app: &mut PilotfxApp, ui: &mut egui::Ui, p: &egui::Painter, rx: f32, cy: f32) -> f32 {
     // PilotFX (DeskPilot Studio) has no community or web links in its header.
     let _ = (app, ui, p, cy);

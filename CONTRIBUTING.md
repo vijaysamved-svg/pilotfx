@@ -104,5 +104,5 @@ rustflags = ["-C", "link-self-contained=yes", "-L", "native=C:/gnu-import-libs"]
 
 ## Talk to us
 
-Questions, ideas and bug reports are welcome on [Discord](https://github.com/storytold) and in
+Questions, ideas and in
 GitHub issues.

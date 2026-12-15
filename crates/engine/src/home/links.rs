@@ -1,9 +1,7 @@
-//! Community and project links (shown in Help ▸, the About dialog, the start screen and the
-//! header's Discord button).
+//! Project links (Help ▸, the About dialog and the start screen). In DeskPilot Studio none is shown.
 
 pub const APP_NAME: &str = "PilotFX";
 pub const APP_SLUG: &str = "pilotfx";
-pub const DISCORD: &str = "https://github.com/storytold";
 pub const WEBSITE: &str = "https://github.com/storytold";
 pub const APP_PAGE: &str = "https://github.com/storytold/effectcraft";
 pub const GITHUB: &str = "https://github.com/storytold/effectcraft";

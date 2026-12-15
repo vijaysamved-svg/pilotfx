@@ -42,7 +42,7 @@ fn click(h: &mut Harness<'_, PilotfxApp>, id: &str) {
     h.run_steps(2);
 }
 
-// DeskPilot Studio: the header has no Discord pill, so its layout test (#581) is gone.
+// DeskPilot Studio: the header has no community buttons, so their layout test (#581) is gone.
 
 #[test]
 fn window_menu_opens_the_new_panels() {
