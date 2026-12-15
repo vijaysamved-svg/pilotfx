@@ -21,7 +21,7 @@ jobs:
       - name: Check out PilotFX
         uses: actions/checkout@v4
         with:
-          repository: storytold/pilotfx
+          repository: vijaysamved-svg/pilotfx
           path: pilotfx
 
       # The CLI links the UI crate, which needs these to build (same list as PilotFX's CI).

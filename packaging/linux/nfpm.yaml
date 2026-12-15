@@ -14,7 +14,7 @@ section: graphics
 priority: optional
 maintainer: ${PILOTFX_MAINTAINER}
 vendor: Learning Machines LLC
-homepage: https://github.com/storytold/effectcraft
+homepage: https://github.com/vijaysamved-svg/pilotfx
 license: MIT OR Apache-2.0
 description: |-
   Open-source motion graphics and visual effects compositor.

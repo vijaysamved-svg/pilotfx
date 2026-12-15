@@ -54,7 +54,7 @@ independent review; no new test, native-IME or final dependency-graph acceptance
 Every future push or new pull request still needs a fresh, explicit human approval of the exact
 commit range and its validation; this document is not publication evidence.
 
-Scope: `storytold/pilotfx` only (this checkout). Shared work in `storytold/craft-libs`
+Scope: `vijaysamved-svg/pilotfx` only (this checkout). Shared work in `storytold/craft-libs`
 (PR 199 and the CL-2 capture helper), the suite egui fork and the suite winit fork are dependencies
 with their own plans; this document records what PilotFX needs from them, not what they should
 do. Sibling apps, their plans and their dependency bumps are out of scope.
@@ -1525,7 +1525,7 @@ git grep -n 'with_accessibility_check(false)' -- crates apps # must be empty
 
 The user clarified that reviewed plans remain local and implementation proceeds before publication. The earlier requirement to publish/land this plan first is superseded; pushes and PR publication still require explicit approval.
 
-Canonical `storytold/pilotfx` `main` now resolves to `f6ef1a790625657259f449f3f4f0773d7df449bb`. The owned checkout was fast-forwarded to this revision. Earlier baseline SHAs and line anchors above are retained as historical review evidence; use this new revision and its exact lockfile for current-main integration and paired measurements. The original refs remain reachable.
+Canonical `vijaysamved-svg/pilotfx` `main` now resolves to `f6ef1a790625657259f449f3f4f0773d7df449bb`. The owned checkout was fast-forwarded to this revision. Earlier baseline SHAs and line anchors above are retained as historical review evidence; use this new revision and its exact lockfile for current-main integration and paired measurements. The original refs remain reachable.
 
 Preserve queue4096/click1–512/drag<=2048 validation and refusal-without-mutation test; these limits differ from PilotFilm. Preserve chrono feature split.
 

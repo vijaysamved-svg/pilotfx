@@ -12,8 +12,8 @@
 
     <Icon Id="PilotfxIcon.ico" SourceFile="$(var.IconPath)" />
     <Property Id="ARPPRODUCTICON" Value="PilotfxIcon.ico" />
-    <Property Id="ARPURLINFOABOUT" Value="https://github.com/storytold/effectcraft" />
-    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/storytold/effectcraft" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/vijaysamved-svg/pilotfx" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/vijaysamved-svg/pilotfx" />
     <Property Id="ARPHELPLINK" Value="https://github.com/storytold" />
 
     <!-- An upgrade, repair or silent reinstall goes where the installed copy already is: the App Paths

@@ -2,12 +2,12 @@
 
 - Status: proposed
 - Date: 2026-10-11
-- Context: review of storytold/pilotfx#508 (an in-process OpenFX host)
+- Context: review of storytold/effectcraft#508 (an in-process OpenFX host)
 
 ## Context
 
 People want to use effects that already exist as native plug-ins: OpenFX suites (Sapphire,
-ReelSmart Motion Blur, Twixtor, ...) and, later, other native formats. storytold/pilotfx#508
+ReelSmart Motion Blur, Twixtor, ...) and, later, other native formats. storytold/effectcraft#508
 hosted OpenFX in-process. That needs `unsafe` to call a C ABI and runs closed-source native
 code in PilotFX's own process, which conflicts with two non-negotiables:
 

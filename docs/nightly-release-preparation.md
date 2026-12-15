@@ -7,7 +7,7 @@ manual actors dispatches them. There is no schedule yet. The installed policy
 structure; `producer_workflow_id` is the registered `nightly.yml` workflow id, read with:
 
 ```bash
-gh api repos/storytold/pilotfx/actions/workflows/nightly.yml --jq .id
+gh api repos/vijaysamved-svg/pilotfx/actions/workflows/nightly.yml --jq .id
 ```
 
 The callers pass no platform secrets. The unsigned reusable caller's maximum OIDC/attestation
@@ -75,8 +75,8 @@ Read on 2026-11-24; re-read anything that may have moved  before `nightly-signer
 
 | Field | Value | Source |
 |---|---|---|
-| `repository_id` | `1400136506` | `gh api repos/storytold/pilotfx --jq .id` |
-| `producer_workflow_id` | `429759943` | `gh api repos/storytold/pilotfx/actions/workflows/nightly.yml` (path `.github/workflows/nightly.yml`, state `active`) |
+| `repository_id` | `1400136506` | `gh api repos/vijaysamved-svg/pilotfx --jq .id` |
+| `producer_workflow_id` | `429759943` | `gh api repos/vijaysamved-svg/pilotfx/actions/workflows/nightly.yml` (path `.github/workflows/nightly.yml`, state `active`) |
 | `producer_tooling_revision`, `signer_tooling_revision`, `producer_workflow_ref` | `be00e5cc…` (craft-common-actions exact-analysis admission, #371 after #370 and #369, following #364) | The callers' pin |
 | `manual_actors` / `automatic_signer_actors` | the five release managers / `[]` | release-managers team (id 19837241) members who can push; equals the producer caller's `manual-actors` |
 | `max_age_seconds`, `max_artifact_bytes` | `86400`, `2147483648` | Go-live checklist |

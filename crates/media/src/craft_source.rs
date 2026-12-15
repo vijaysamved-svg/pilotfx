@@ -485,8 +485,8 @@ struct PacketTime {
 /// (OBS's) turns that rounding into uneven sample durations: a 1024-sample AAC frame at 48 kHz
 /// lasts 21.33 ms, so frames are stamped at 0, 1008, 2064, 3072… Placing each decoded packet at its
 /// stamp overwrote the end of one packet and left a hole of silence after another, a click every
-/// few packets: crackling throughout playback and export (`storytold/pilotfx#1546`,
-/// `storytold/pilotfilm#359`).
+/// few packets: crackling throughout playback and export (`storytold/effectcraft#1546`,
+/// `storytold/filmcraft#359`).
 fn contiguous_starts(packets: impl IntoIterator<Item = PacketTime>, tolerance: i64) -> Vec<i64> {
     let tolerance = tolerance.max(0).unsigned_abs();
     let mut next = None;
