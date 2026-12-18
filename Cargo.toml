@@ -109,15 +109,15 @@ craft-video = { version = "0.1.0", git = "https://github.com/vijaysamved-svg/pil
 
 # footage decoding: PilotFilm's pure-Rust crates, pinned to a revision (plan/adr/0001).
 # Only `crates/media`, `crates/export` and `crates/interchange` may depend on these.
-filmcraft-codecs = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
-filmcraft-media = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
-filmcraft-frame = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
-filmcraft-color = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
-filmcraft-time = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
+filmcraft-codecs = { git = "https://github.com/vijaysamved-svg/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
+filmcraft-media = { git = "https://github.com/vijaysamved-svg/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
+filmcraft-frame = { git = "https://github.com/vijaysamved-svg/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
+filmcraft-color = { git = "https://github.com/vijaysamved-svg/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
+filmcraft-time = { git = "https://github.com/vijaysamved-svg/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
 # timeline interchange (EDL, FCP7 XML, FCPXML, OTIO) for Premiere Pro interop (crates/interchange only)
-filmcraft-interchange = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
-filmcraft-project = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
-filmcraft-geom = { git = "https://github.com/storytold/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
+filmcraft-interchange = { git = "https://github.com/vijaysamved-svg/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
+filmcraft-project = { git = "https://github.com/vijaysamved-svg/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
+filmcraft-geom = { git = "https://github.com/vijaysamved-svg/filmcraft", rev = "e7345f6e04a9bb921c2613a6aa92d162edf39b3b" }
 
 # gpu (the same wgpu eframe / egui-wgpu use)
 wgpu = { version = "30.0.1", features = ["fragile-send-sync-non-atomic-wasm"] }
@@ -147,7 +147,7 @@ cpal = "0.16"
 sys-locale = "0.3"
 
 # Local co-development against a PilotFilm checkout next to this repo: uncomment.
-# [patch."https://github.com/storytold/filmcraft"]
+# [patch."https://github.com/vijaysamved-svg/filmcraft"]
 # filmcraft-codecs = { path = "../pilotfilm/crates/codecs" }
 # filmcraft-media = { path = "../pilotfilm/crates/media" }
 # filmcraft-frame = { path = "../pilotfilm/crates/frame" }
@@ -240,20 +240,20 @@ codegen-units = 1
 [patch.crates-io]
 hayro-syntax = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c", version = "=0.7.2" }
 hayro-jbig2 = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c", version = "=0.3.0" }
-ecolor = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-emath = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-epaint = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-epaint_default_fonts = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-egui = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-egui-winit = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-egui_glow = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-egui_extras = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
-eframe = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+ecolor = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+emath = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+epaint = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+epaint_default_fonts = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui-winit = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui-wgpu = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui_glow = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui_extras = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+egui_kittest = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+eframe = { git = "https://github.com/vijaysamved-svg/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
 # Patch a crate only together with the dependency that needs it: an unused patch makes the Nix
 # build, which uses vendored sources, fail (`cargo xtask lock-patches`).
-winit = { git = "https://github.com/storytold/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }
+winit = { git = "https://github.com/vijaysamved-svg/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }
 
 # Upstream parts this app uses (storytold/filmcraft, vectorcraft, egui) ask for storytold/craft-libs themselves:
 # they get our fork too, at the branded copy of the same version, so there is one copy of each library.
